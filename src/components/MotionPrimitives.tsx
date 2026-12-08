@@ -10,10 +10,10 @@ export type RevealVariant =
   | "fade";
 
 const HIDDEN_STATE: Record<RevealVariant, string> = {
-  "fade-up": "opacity-0 translate-y-7",
-  "fade-left": "opacity-0 -translate-x-7",
-  "fade-right": "opacity-0 translate-x-7",
-  "zoom-soft": "opacity-0 scale-[0.96]",
+  "fade-up": "opacity-0 translate-y-4",
+  "fade-left": "opacity-0 -translate-x-4",
+  "fade-right": "opacity-0 translate-x-4",
+  "zoom-soft": "opacity-0 scale-[0.98]",
   fade: "opacity-0",
 };
 
@@ -23,8 +23,8 @@ export function Reveal({
   children,
   variant = "fade-up",
   delay = 0,
-  duration = 800,
-  threshold = 0.1,
+  duration = 500,
+  threshold = 0.08,
   className = "",
 }: {
   children: React.ReactNode;
@@ -50,7 +50,7 @@ export function Reveal({
       },
       {
         threshold,
-        rootMargin: "0px 0px -36px 0px",
+        rootMargin: "0px 0px -12px 0px",
       }
     );
 

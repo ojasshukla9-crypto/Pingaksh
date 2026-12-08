@@ -29,11 +29,39 @@ export function HeroBackgroundVideo({
       return;
     }
 
-    const timer = window.setTimeout(() => {
+    let triggered = false;
+    const triggerLoad = () => {
+      if (triggered) return;
+      triggered = true;
+      cleanup();
       setShouldLoad(true);
-    }, 350);
+    };
 
-    return () => window.clearTimeout(timer);
+    const opts: AddEventListenerOptions = { passive: true, once: true };
+    window.addEventListener("pointermove", triggerLoad, opts);
+    window.addEventListener("wheel", triggerLoad, opts);
+    window.addEventListener("keydown", triggerLoad, opts);
+
+    let timerId: number | undefined;
+    const scheduleIdleFallback = () => {
+      timerId = window.setTimeout(triggerLoad, 6500);
+    };
+
+    if (document.readyState === "complete") {
+      scheduleIdleFallback();
+    } else {
+      window.addEventListener("load", scheduleIdleFallback, { once: true });
+    }
+
+    function cleanup() {
+      window.removeEventListener("pointermove", triggerLoad);
+      window.removeEventListener("wheel", triggerLoad);
+      window.removeEventListener("keydown", triggerLoad);
+      window.removeEventListener("load", scheduleIdleFallback);
+      if (timerId !== undefined) window.clearTimeout(timerId);
+    }
+
+    return cleanup;
   }, []);
 
   if (!shouldLoad) return null;

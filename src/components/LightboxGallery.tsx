@@ -191,7 +191,7 @@ export function LightboxGallery({
               aria-label={activeImage.title}
               data-lenis-prevent=""
               style={{ touchAction: "pan-y" }}
-              className="fixed inset-0 z-[9999] w-screen h-[100dvh] bg-black flex items-center justify-center overflow-hidden select-none"
+              className="fixed inset-0 z-[9999] w-screen h-[100dvh] bg-[#0a0a0a] grid place-items-center overflow-hidden select-none"
               onTouchStart={(e) => {
                 const x = e.touches[0]?.clientX ?? null;
                 touchStartX.current = x;
@@ -251,7 +251,7 @@ export function LightboxGallery({
                   style={{
                     transform: dragOffset !== 0 ? `translate3d(${dragOffset}px, 0, 0)` : undefined,
                   }}
-                  className="relative w-[calc(100vw-0.5rem)] h-[calc(100dvh-0.5rem)] sm:w-[calc(100vw-3rem)] sm:h-[calc(100dvh-3rem)] transition-transform duration-150 ease-out"
+                  className="relative w-screen h-[100dvh] sm:w-[95vw] sm:h-[90dvh] sm:max-w-[95vw] sm:max-h-[90dvh] transition-transform duration-150 ease-out"
                 >
                   <Image
                     key={activeImage.imageUrl}
@@ -263,13 +263,13 @@ export function LightboxGallery({
                     src={activeImage.imageUrl}
                     alt={activeImage.altText}
                     fill
-                    sizes="100vw"
+                    sizes="(max-width: 640px) 100vw, 95vw"
                     quality={80}
                     decoding="async"
                     priority
                     onLoad={() => markLoaded(activeImage.imageUrl)}
                     onError={() => markError(activeImage.imageUrl)}
-                    className="object-contain select-none"
+                    className="w-full h-full object-contain select-none"
                   />
                 </div>
               )}

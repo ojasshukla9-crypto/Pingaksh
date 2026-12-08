@@ -12,35 +12,27 @@ import {
   Check,
   MessageCircle,
 } from "lucide-react";
-import { prisma } from "@/lib/prisma";
-import { getPublicPropertyConfig } from "@/lib/config";
-import { buildWhatsAppBookingUrl, safeJsonParse } from "@/lib/format";
+import { siteConfig, WHATSAPP_GENERAL_MESSAGE } from "@/data/siteConfig";
+import { ROOM_CATEGORIES } from "@/data/rooms";
+import { buildRoomWhatsAppUrl, buildWhatsAppEnquiryUrl } from "@/lib/format";
 import { PublicShell } from "@/components/PublicShell";
 import { AvailabilitySearchWidget } from "@/components/AvailabilitySearchWidget";
 import { JaaliDivider, SectionHeader } from "@/components/Ornament";
 import { ScrollRevealHeading } from "@/components/ScrollRevealHeading";
 import { Reveal } from "@/components/MotionPrimitives";
 
-export const dynamic = "force-dynamic";
-
-export default async function HomePage() {
-  const [config, rooms] = await Promise.all([
-    getPublicPropertyConfig(),
-    prisma.roomCategory.findMany({
-      where: { isActive: true },
-      orderBy: [{ sortOrder: "asc" }, { baseRate: "asc" }],
-    }),
-  ]);
-
-  const featuredRooms = rooms.filter((r) => r.isFeatured).slice(0, 4);
-  const displayRooms = featuredRooms.length > 0 ? featuredRooms : rooms.slice(0, 4);
+export default function HomePage() {
+  const generalWaUrl = buildWhatsAppEnquiryUrl(
+    siteConfig.whatsappNumber,
+    WHATSAPP_GENERAL_MESSAGE
+  );
 
   return (
     <PublicShell transparentNav>
-      {/* 1–8. FULL-SCREEN HERO + AVAILABILITY SEARCH WIDGET */}
+      {/* 1–8. FULL-SCREEN HERO + AVAILABILITY ENQUIRY WIDGET */}
       <section className="relative min-h-[92vh] lg:min-h-screen flex flex-col justify-end pt-28 pb-10 sm:pb-14 overflow-hidden bg-espresso">
         <Image
-          src={config.heroImageUrl || "/images/property/about-exterior-sunset.jpg"}
+          src={siteConfig.heroImageUrl}
           alt="Pingaksh – A Boutique Stay exterior facade illuminated at dusk in Badi, Udaipur"
           fill
           priority
@@ -53,7 +45,7 @@ export default async function HomePage() {
           loop
           playsInline
           preload="auto"
-          poster={config.heroImageUrl || "/images/property/about-exterior-sunset.jpg"}
+          poster={siteConfig.heroImageUrl}
           aria-hidden="true"
           className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
         >
@@ -67,22 +59,25 @@ export default async function HomePage() {
         <div className="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8">
           <div className="max-w-3xl text-soft-cream mb-8 sm:mb-10 hero-stagger">
             <p className="text-[11px] sm:text-xs font-light tracking-[0.36em] uppercase text-champagne">
-              {config.propertyName.split("–")[0]?.trim() || "PINGAKSH"} · {config.tagline}
+              {siteConfig.propertyName.split("–")[0]?.trim() || "PINGAKSH"} ·{" "}
+              {siteConfig.tagline}
             </p>
             <h1 className="mt-3 font-serif text-4xl sm:text-5xl lg:text-7xl font-semibold tracking-tight leading-[1.06] text-soft-cream">
-              {config.heroHeadline}
+              {siteConfig.heroHeadline}
             </h1>
             <p className="mt-4 sm:mt-5 text-sm sm:text-base lg:text-lg text-warm-ivory/90 leading-relaxed max-w-2xl">
-              {config.heroSubcopy}
+              {siteConfig.heroSubcopy}
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-4">
-              <Link
-                href="/book"
+              <a
+                href={generalWaUrl}
+                target="_blank"
+                rel="noreferrer"
                 className="inline-flex items-center gap-2.5 bg-walnut hover:bg-walnut-deep text-soft-cream border border-champagne/60 px-7 py-3.5 rounded-sm text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase transition-all duration-300 hover:-translate-y-0.5"
               >
-                Book Your Stay
-                <ArrowRight className="w-4 h-4" />
-              </Link>
+                <MessageCircle className="w-4 h-4 text-champagne" />
+                Enquire on WhatsApp
+              </a>
               <Link
                 href="/rooms"
                 className="inline-flex items-center gap-2 bg-ivory/10 hover:bg-ivory/20 backdrop-blur-sm text-ivory border border-ivory/35 px-6 py-3.5 rounded-sm text-xs sm:text-sm font-medium tracking-[0.14em] uppercase transition-all duration-300 hover:-translate-y-0.5"
@@ -94,7 +89,7 @@ export default async function HomePage() {
 
           <div className="hero-widget-enter">
             <AvailabilitySearchWidget
-              rooms={rooms.map((r) => ({ id: r.id, name: r.name }))}
+              rooms={ROOM_CATEGORIES.map((r) => ({ id: r.id, name: r.name }))}
               variant="hero"
             />
           </div>
@@ -109,18 +104,18 @@ export default async function HomePage() {
               <SectionHeader
                 align="left"
                 eyebrow="Badi · Udaipur · Rajasthan"
-                title={config.aboutHeadline}
-                subtitle={config.aboutStory}
+                title={siteConfig.aboutHeadline}
+                subtitle={siteConfig.aboutStory}
               />
               <p className="mt-4 text-sm sm:text-base text-muted-ink leading-relaxed">
-                {config.culturalText}
+                {siteConfig.culturalText}
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
                 <Link
                   href="/about"
                   className="inline-flex items-center gap-2 px-6 py-3 bg-maroon hover:bg-maroon-deep text-ivory text-xs uppercase tracking-[0.16em] font-semibold rounded-sm transition-all duration-300 hover:-translate-y-0.5"
                 >
-                  Our Story & Craft
+                  Our Story &amp; Craft
                   <ArrowRight className="w-4 h-4" />
                 </Link>
                 <Link
@@ -178,14 +173,9 @@ export default async function HomePage() {
           </Reveal>
 
           <div className="mt-12 grid grid-cols-1 md:grid-cols-2 gap-8">
-            {displayRooms.map((room, idx) => {
-              const images = safeJsonParse<string[]>(room.imagesJson, [
-                "/images/property/bedroom-mandala.webp",
-              ]);
-              const amenities = safeJsonParse<string[]>(room.amenitiesJson, []);
-              const roomWaUrl = buildWhatsAppBookingUrl({
-                whatsappNumber: config.whatsappNumber,
-                propertyName: config.propertyName,
+            {ROOM_CATEGORIES.map((room, idx) => {
+              const roomWaUrl = buildRoomWhatsAppUrl({
+                whatsappNumber: siteConfig.whatsappNumber,
                 roomName: room.name,
               });
               return (
@@ -194,15 +184,11 @@ export default async function HomePage() {
                     <div>
                       <div className="relative aspect-square w-full overflow-hidden bg-sandstone/40">
                         <Image
-                          src={images[0] || "/images/property/the-mandala-room.jpg"}
+                          src={room.featuredImage}
                           alt={`${room.name} at Pingaksh – A Boutique Stay`}
                           fill
                           sizes="(max-width: 768px) 100vw, 50vw"
-                          className={`object-cover ${
-                            room.slug === "mandala-balcony-room"
-                              ? "object-top"
-                              : "object-[65%_50%]"
-                          }`}
+                          className={`object-cover ${room.featuredObjectClass}`}
                         />
                       </div>
                       <div className="p-6 sm:p-7">
@@ -210,24 +196,15 @@ export default async function HomePage() {
                           <h3 className="font-serif text-2xl sm:text-3xl font-semibold text-maroon">
                             {room.name}
                           </h3>
-                          {roomWaUrl ? (
-                            <a
-                              href={roomWaUrl}
-                              target="_blank"
-                              rel="noreferrer"
-                              className="inline-flex items-center gap-1.5 text-xs font-medium tracking-wide text-walnut hover:text-gold-tan underline underline-offset-4"
-                            >
-                              <MessageCircle className="w-3.5 h-3.5 text-antique-gold shrink-0" />
-                              For best prices
-                            </a>
-                          ) : (
-                            <Link
-                              href="/contact"
-                              className="text-xs font-medium text-walnut underline underline-offset-4"
-                            >
-                              For best prices
-                            </Link>
-                          )}
+                          <a
+                            href={roomWaUrl}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-flex items-center gap-1.5 text-xs font-medium tracking-wide text-walnut hover:text-gold-tan underline underline-offset-4"
+                          >
+                            <MessageCircle className="w-3.5 h-3.5 text-antique-gold shrink-0" />
+                            For best prices
+                          </a>
                         </div>
                         <p className="mt-3 text-sm text-muted-ink leading-relaxed">
                           {room.description}
@@ -244,9 +221,9 @@ export default async function HomePage() {
                           </span>
                         </div>
 
-                        {amenities.length > 0 ? (
+                        {room.amenities.length > 0 ? (
                           <ul className="mt-4 grid grid-cols-2 gap-x-3 gap-y-1.5 text-xs text-muted-ink">
-                            {amenities.slice(0, 4).map((am) => (
+                            {room.amenities.slice(0, 4).map((am) => (
                               <li key={am} className="flex items-center gap-1.5 truncate">
                                 <Check className="w-3.5 h-3.5 text-gold-muted shrink-0" />
                                 <span className="truncate">{am}</span>
@@ -264,13 +241,15 @@ export default async function HomePage() {
                       >
                         Room Details
                       </Link>
-                      <Link
-                        href={`/book?roomCategoryId=${room.id}`}
+                      <a
+                        href={roomWaUrl}
+                        target="_blank"
+                        rel="noreferrer"
                         className="inline-flex items-center gap-2 bg-maroon hover:bg-maroon-deep text-ivory px-5 py-2.5 rounded-sm text-xs uppercase tracking-[0.14em] font-semibold transition-all duration-300 hover:-translate-y-0.5"
                       >
-                        Check Dates & Book
+                        Check Availability on WhatsApp
                         <ArrowRight className="w-3.5 h-3.5" />
-                      </Link>
+                      </a>
                     </div>
                   </article>
                 </Reveal>
@@ -282,7 +261,6 @@ export default async function HomePage() {
 
       {/* 11. THE PINGAKSH EXPERIENCE */}
       <section className="relative py-16 sm:py-20 bg-walnut-deep text-soft-cream overflow-hidden">
-        {/* Uncropped full architectural arch background image feathered seamlessly into Primary Walnut */}
         <div
           className="absolute inset-0 pointer-events-none flex items-center justify-center"
           aria-hidden="true"

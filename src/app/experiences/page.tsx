@@ -7,8 +7,6 @@ import { PublicShell } from "@/components/PublicShell";
 import { SectionHeader, JaaliDivider } from "@/components/Ornament";
 import { Reveal } from "@/components/MotionPrimitives";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Experiences & Surroundings",
   description:
@@ -165,10 +163,10 @@ export default function ExperiencesPage() {
 
             <Reveal variant="fade-up" delay={200} className="mt-12 text-center">
               <Link
-                href="/book"
+                href="/contact"
                 className="inline-flex items-center gap-2 bg-maroon hover:bg-maroon-deep text-ivory px-7 py-3.5 rounded-sm text-xs uppercase tracking-[0.16em] font-semibold transition-all duration-300 hover:-translate-y-0.5"
               >
-                Plan Your Stay
+                Plan Your Visit
                 <ArrowRight className="w-4 h-4" />
               </Link>
             </Reveal>

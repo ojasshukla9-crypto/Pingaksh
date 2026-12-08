@@ -1,20 +1,3 @@
-export function safeJsonParse<T>(value: string | null | undefined, fallback: T): T {
-  if (!value) return fallback;
-  try {
-    return JSON.parse(value) as T;
-  } catch {
-    return fallback;
-  }
-}
-
-export function formatINR(amount: number): string {
-  return new Intl.NumberFormat("en-IN", {
-    style: "currency",
-    currency: "INR",
-    maximumFractionDigits: 0,
-  }).format(Math.round(amount));
-}
-
 export function isValidDateStr(dateStr: string): boolean {
   if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return false;
   const [y, m, d] = dateStr.split("-").map(Number);
@@ -48,15 +31,6 @@ export function diffNights(checkIn: string, checkOut: string): number {
   return Math.round((ms2 - ms1) / (1000 * 60 * 60 * 24));
 }
 
-export function enumerateNights(checkIn: string, checkOut: string): string[] {
-  const nightsCount = diffNights(checkIn, checkOut);
-  const result: string[] = [];
-  for (let i = 0; i < nightsCount; i++) {
-    result.push(addDaysDateStr(checkIn, i));
-  }
-  return result;
-}
-
 export function formatDisplayDate(dateStr: string): string {
   if (!isValidDateStr(dateStr)) return dateStr;
   const [y, m, d] = dateStr.split("-").map(Number);
@@ -74,39 +48,47 @@ export function sanitizeWhatsAppDigits(raw: string | null | undefined): string {
   return raw.replace(/[^\d]/g, "");
 }
 
-export function buildWhatsAppBookingUrl(params: {
+export function buildWhatsAppEnquiryUrl(
+  whatsappNumber: string,
+  message: string
+): string {
+  const digits = sanitizeWhatsAppDigits(whatsappNumber) || "918690544450";
+  return `https://wa.me/${digits}?text=${encodeURIComponent(message)}`;
+}
+
+export function buildRoomWhatsAppUrl(params: {
   whatsappNumber: string;
-  propertyName: string;
-  guestName?: string;
-  checkIn?: string;
-  checkOut?: string;
-  adults?: number;
-  children?: number;
-  roomsCount?: number;
   roomName?: string;
-  estimatedAmount?: number;
-  bookingRef?: string;
-}): string | null {
-  const digits = sanitizeWhatsAppDigits(params.whatsappNumber);
-  if (!digits || digits.length < 8) return null;
+}): string {
+  const text = params.roomName
+    ? `Namaste Pingaksh, I would like to enquire about availability, tariffs and reservation details for ${params.roomName}.`
+    : "Namaste Pingaksh, I would like to enquire about room availability, tariffs and reservation details.";
+  return buildWhatsAppEnquiryUrl(params.whatsappNumber, text);
+}
 
-  const lines = [`Namaste ${params.propertyName}, I would like to request a stay booking:`];
-  if (params.bookingRef) lines.push(`• Booking Ref: ${params.bookingRef}`);
-  if (params.guestName) lines.push(`• Guest Name: ${params.guestName}`);
-  if (params.checkIn && params.checkOut) {
-    lines.push(`• Dates: ${formatDisplayDate(params.checkIn)} to ${formatDisplayDate(params.checkOut)}`);
+export function buildAvailabilityWhatsAppUrl(params: {
+  whatsappNumber: string;
+  checkIn: string;
+  checkOut: string;
+  adults: number;
+  children: number;
+  roomsCount: number;
+  roomName?: string;
+}): string {
+  const lines = [
+    "Namaste Pingaksh, I would like to enquire about room availability and tariffs:",
+    `• Check-In: ${formatDisplayDate(params.checkIn)}`,
+    `• Check-Out: ${formatDisplayDate(params.checkOut)}`,
+    `• Rooms Requested: ${params.roomsCount}`,
+    `• Guests: ${params.adults} ${params.adults === 1 ? "Adult" : "Adults"}${
+      params.children > 0
+        ? `, ${params.children} ${params.children === 1 ? "Child" : "Children"}`
+        : ""
+    }`,
+  ];
+  if (params.roomName) {
+    lines.push(`• Room Preference: ${params.roomName}`);
   }
-  if (params.roomName) lines.push(`• Room Category: ${params.roomName}`);
-  if (params.roomsCount) lines.push(`• Rooms: ${params.roomsCount}`);
-  if (typeof params.adults === "number") {
-    const childPart = params.children && params.children > 0 ? `, ${params.children} Children` : "";
-    lines.push(`• Guests: ${params.adults} Adults${childPart}`);
-  }
-  if (typeof params.estimatedAmount === "number" && params.estimatedAmount > 0) {
-    lines.push(`• Estimated Total: ${formatINR(params.estimatedAmount)}`);
-  } else {
-    lines.push("• Pricing: Please share the room tariff and availability for these dates.");
-  }
-
-  return `https://wa.me/${digits}?text=${encodeURIComponent(lines.join("\n"))}`;
+  lines.push("• Please share current room availability and best prices.");
+  return buildWhatsAppEnquiryUrl(params.whatsappNumber, lines.join("\n"));
 }

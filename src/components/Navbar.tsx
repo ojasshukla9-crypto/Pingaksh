@@ -4,7 +4,9 @@ import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { Menu, X, CalendarCheck } from "lucide-react";
+import { Menu, X, MessageCircle } from "lucide-react";
+import { WHATSAPP_GENERAL_MESSAGE } from "@/data/siteConfig";
+import { buildWhatsAppEnquiryUrl } from "@/lib/format";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -18,10 +20,12 @@ const NAV_LINKS = [
 export function Navbar({
   propertyName = "PINGAKSH",
   tagline = "A BOUTIQUE STAY",
+  whatsappNumber = "+91 86905 44450",
   transparentOnTop = false,
 }: {
   propertyName?: string;
   tagline?: string;
+  whatsappNumber?: string;
   transparentOnTop?: boolean;
 }) {
   const pathname = usePathname();
@@ -37,6 +41,7 @@ export function Navbar({
   }, []);
 
   const useTransparent = transparentOnTop && !scrolled && !mobileOpen;
+  const waHref = buildWhatsAppEnquiryUrl(whatsappNumber, WHATSAPP_GENERAL_MESSAGE);
 
   return (
     <header
@@ -97,17 +102,19 @@ export function Navbar({
           </nav>
 
           <div className="flex items-center gap-3">
-            <Link
-              href="/book"
-              className={`hidden sm:inline-flex items-center gap-2 px-5 py-2.5 text-xs tracking-[0.16em] uppercase font-semibold transition-all duration-300 rounded-sm hover:-translate-y-0.5 ${
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noreferrer"
+              className={`hidden sm:inline-flex items-center gap-2 px-5 py-2.5 text-xs tracking-[0.14em] uppercase font-semibold transition-all duration-300 rounded-sm hover:-translate-y-0.5 ${
                 useTransparent
                   ? "bg-warm-ivory text-walnut hover:bg-soft-cream border border-antique-gold/40"
                   : "bg-walnut text-soft-cream hover:bg-walnut-deep shadow-sm"
               }`}
             >
-              <CalendarCheck className="w-3.5 h-3.5" />
-              Book Your Stay
-            </Link>
+              <MessageCircle className="w-3.5 h-3.5" />
+              Enquire on WhatsApp
+            </a>
 
             <button
               type="button"
@@ -149,14 +156,16 @@ export function Navbar({
                 </Link>
               );
             })}
-            <Link
-              href="/book"
+            <a
+              href={waHref}
+              target="_blank"
+              rel="noreferrer"
               onClick={() => setOpenPath(null)}
-              className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 bg-walnut text-soft-cream text-xs tracking-[0.16em] uppercase font-semibold rounded-sm"
+              className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 bg-walnut text-soft-cream text-xs tracking-[0.14em] uppercase font-semibold rounded-sm"
             >
-              <CalendarCheck className="w-4 h-4" />
-              Book Your Stay
-            </Link>
+              <MessageCircle className="w-4 h-4" />
+              Enquire on WhatsApp
+            </a>
           </nav>
         </div>
       ) : null}

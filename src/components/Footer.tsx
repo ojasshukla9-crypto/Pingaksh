@@ -2,10 +2,10 @@ import React from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { MapPin, Phone, Mail, Clock } from "lucide-react";
-import type { PublicPropertyConfig } from "@/lib/config";
+import type { SiteConfig } from "@/data/siteConfig";
 import { Reveal } from "./MotionPrimitives";
 
-export function Footer({ config }: { config: PublicPropertyConfig }) {
+export function Footer({ config }: { config: SiteConfig }) {
   return (
     <footer className="bg-espresso text-warm-ivory/90 border-t border-antique-gold/40 pb-20 sm:pb-0 overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 lg:py-16">

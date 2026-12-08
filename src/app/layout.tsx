@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Cormorant_Garamond, Montserrat } from "next/font/google";
 import Script from "next/script";
+import { siteConfig } from "@/data/siteConfig";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -17,16 +18,17 @@ const montserrat = Montserrat({
   display: "swap",
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
-
 export const metadata: Metadata = {
-  metadataBase: new URL(siteUrl),
+  metadataBase: new URL(siteConfig.siteUrl),
+  alternates: {
+    canonical: "./",
+  },
   title: {
     default: "Pingaksh – A Boutique Stay | Badi, Udaipur, Rajasthan",
     template: "%s | Pingaksh – A Boutique Stay, Udaipur",
   },
   description:
-    "Pingaksh – A Boutique Stay at Tiger Hills, Badi, Udaipur, Rajasthan. Contemporary royal Rajasthani hospitality featuring hand-painted ceilings, sandstone courtyards, Aravalli mountain sunset views, and direct stay bookings.",
+    "Pingaksh – A Boutique Stay at Tiger Hills, Badi, Udaipur, Rajasthan. Contemporary royal Rajasthani hospitality featuring hand-painted ceilings, sandstone courtyards, Aravalli mountain sunset views, and direct WhatsApp enquiries.",
   icons: {
     icon: "/images/logo.png",
     apple: "/images/logo.png",
@@ -43,6 +45,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_IN",
+    url: siteConfig.siteUrl,
     siteName: "Pingaksh – A Boutique Stay",
     title: "Pingaksh – A Boutique Stay | Experience the Charm of Udaipur",
     description:
@@ -70,7 +73,7 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  const gaId = process.env.NEXT_PUBLIC_GA_ID;
+  const gaId = siteConfig.googleAnalyticsId;
 
   return (
     <html

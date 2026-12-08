@@ -1,33 +1,32 @@
 import React from "react";
-import { getPublicPropertyConfig } from "@/lib/config";
+import { siteConfig } from "@/data/siteConfig";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { FloatingActions } from "./FloatingActions";
 import { StructuredData } from "./StructuredData";
 import { SmoothScrollProvider } from "./SmoothScrollProvider";
 
-export async function PublicShell({
+export function PublicShell({
   children,
   transparentNav = false,
 }: {
   children: React.ReactNode;
   transparentNav?: boolean;
 }) {
-  const config = await getPublicPropertyConfig();
-
   return (
     <SmoothScrollProvider>
-      <StructuredData config={config} />
+      <StructuredData config={siteConfig} />
       <Navbar
-        propertyName={config.propertyName}
-        tagline={config.tagline}
+        propertyName={siteConfig.propertyName}
+        tagline={siteConfig.tagline}
+        whatsappNumber={siteConfig.whatsappNumber}
         transparentOnTop={transparentNav}
       />
       <main className="flex-1">{children}</main>
-      <Footer config={config} />
+      <Footer config={siteConfig} />
       <FloatingActions
-        whatsappNumber={config.whatsappNumber}
-        propertyName={config.propertyName}
+        whatsappNumber={siteConfig.whatsappNumber}
+        propertyName={siteConfig.propertyName}
       />
     </SmoothScrollProvider>
   );

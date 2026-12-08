@@ -34,11 +34,6 @@ yarn-error.log*
 .env*
 !.env.example
 
-# local database & backups
-prisma/*.db
-prisma/*.db-*
-/backups/
-
 # vercel
 .vercel
 

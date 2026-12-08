@@ -1,11 +1,8 @@
 import React from "react";
-import type { PublicPropertyConfig } from "@/lib/config";
+import type { SiteConfig } from "@/data/siteConfig";
 
-export function StructuredData({ config }: { config: PublicPropertyConfig }) {
-  const siteUrl =
-    config.customDomain && config.customDomain.startsWith("http")
-      ? config.customDomain
-      : process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000";
+export function StructuredData({ config }: { config: SiteConfig }) {
+  const siteUrl = config.siteUrl;
 
   const schema: Record<string, unknown> = {
     "@context": "https://schema.org",
@@ -13,13 +10,13 @@ export function StructuredData({ config }: { config: PublicPropertyConfig }) {
     name: config.propertyName,
     description: config.heroSubcopy,
     url: siteUrl,
-    image: `${siteUrl}/images/property/about-exterior-sunset.jpg`,
+    image: `${siteUrl}${config.heroImageUrl}`,
     address: {
       "@type": "PostalAddress",
       streetAddress: config.address,
       addressLocality: config.city,
       addressRegion: config.state,
-      postalCode: config.postalCode || undefined,
+      postalCode: config.postalCode,
       addressCountry: config.country,
     },
     checkinTime: config.checkInTime,

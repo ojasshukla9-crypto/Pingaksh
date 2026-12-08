@@ -2,25 +2,25 @@ import React from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import { Mail, MapPin, MessageCircle, Phone, Clock } from "lucide-react";
-import { getPublicPropertyConfig } from "@/lib/config";
+import { siteConfig, WHATSAPP_GENERAL_MESSAGE } from "@/data/siteConfig";
+import { buildWhatsAppEnquiryUrl } from "@/lib/format";
 import { PublicShell } from "@/components/PublicShell";
 import { SectionHeader } from "@/components/Ornament";
 import { ContactForm } from "@/components/ContactForm";
 import { Reveal } from "@/components/MotionPrimitives";
 
-export const dynamic = "force-dynamic";
-
 export const metadata: Metadata = {
   title: "Contact & Enquiries",
   description:
-    "Contact Pingaksh – A Boutique Stay in Badi, Udaipur via phone, WhatsApp booking concierge, email, or online stay enquiry form.",
+    "Contact Pingaksh – A Boutique Stay in Badi, Udaipur via phone, WhatsApp reservations desk, email, or stay enquiry form.",
 };
 
-export default async function ContactPage() {
-  const config = await getPublicPropertyConfig();
-  const displayPhone = config.phone || "+91 86905 44450";
-  const telHref = `tel:${displayPhone.replace(/[^\d+]/g, "")}`;
-  const displayEmail = config.email || "reservations@pingakshstay.in";
+export default function ContactPage() {
+  const telHref = `tel:${siteConfig.phone.replace(/[^\d+]/g, "")}`;
+  const waHref = buildWhatsAppEnquiryUrl(
+    siteConfig.whatsappNumber,
+    WHATSAPP_GENERAL_MESSAGE
+  );
 
   return (
     <PublicShell>
@@ -79,10 +79,10 @@ export default async function ContactPage() {
                       href={telHref}
                       className="block mt-0.5 text-maroon font-medium underline underline-offset-4 hover:text-gold-tan transition-colors"
                     >
-                      {displayPhone}
+                      {siteConfig.phone}
                     </a>
                     <a
-                      href="https://wa.me/918690544450"
+                      href={waHref}
                       target="_blank"
                       rel="noreferrer"
                       className="inline-flex items-center gap-2 mt-2.5 px-4 py-2 bg-walnut hover:bg-walnut-deep text-soft-cream text-xs uppercase tracking-wider font-semibold rounded-sm transition-all duration-300 hover:-translate-y-0.5"
@@ -98,10 +98,10 @@ export default async function ContactPage() {
                   <div>
                     <p className="font-semibold text-charcoal">Email Enquiries</p>
                     <a
-                      href={`mailto:${displayEmail}`}
+                      href={`mailto:${siteConfig.email}`}
                       className="block mt-0.5 text-maroon underline underline-offset-4 hover:text-gold-tan transition-colors"
                     >
-                      {displayEmail}
+                      {siteConfig.email}
                     </a>
                   </div>
                 </div>
@@ -111,19 +111,21 @@ export default async function ContactPage() {
                   <div>
                     <p className="font-semibold text-charcoal">Arrival &amp; Departure</p>
                     <p className="text-muted-ink mt-0.5">
-                      Check-in: 1:00 PM
+                      Check-in: {siteConfig.checkInTime}
                     </p>
                     <p className="text-muted-ink">
-                      Check-out: 11:00 AM
+                      Check-out: {siteConfig.checkOutTime}
                     </p>
                   </div>
                 </div>
 
-                {config.instagramUrl || config.facebookUrl || config.youtubeUrl ? (
+                {siteConfig.instagramUrl ||
+                siteConfig.facebookUrl ||
+                siteConfig.youtubeUrl ? (
                   <div className="pt-3 border-t border-sandstone flex flex-wrap gap-3 text-xs">
-                    {config.instagramUrl ? (
+                    {siteConfig.instagramUrl ? (
                       <a
-                        href={config.instagramUrl}
+                        href={siteConfig.instagramUrl}
                         target="_blank"
                         rel="noreferrer"
                         className="px-3 py-1.5 border border-gold/40 text-maroon rounded-sm"
@@ -131,9 +133,9 @@ export default async function ContactPage() {
                         Instagram
                       </a>
                     ) : null}
-                    {config.facebookUrl ? (
+                    {siteConfig.facebookUrl ? (
                       <a
-                        href={config.facebookUrl}
+                        href={siteConfig.facebookUrl}
                         target="_blank"
                         rel="noreferrer"
                         className="px-3 py-1.5 border border-gold/40 text-maroon rounded-sm"
@@ -141,9 +143,9 @@ export default async function ContactPage() {
                         Facebook
                       </a>
                     ) : null}
-                    {config.youtubeUrl ? (
+                    {siteConfig.youtubeUrl ? (
                       <a
-                        href={config.youtubeUrl}
+                        href={siteConfig.youtubeUrl}
                         target="_blank"
                         rel="noreferrer"
                         className="px-3 py-1.5 border border-gold/40 text-maroon rounded-sm"
@@ -158,7 +160,7 @@ export default async function ContactPage() {
               <div className="royal-frame luxury-card rounded-sm overflow-hidden bg-white h-64">
                 <iframe
                   title="Pingaksh Badi Udaipur Map"
-                  src={config.googleMapsEmbedUrl}
+                  src={siteConfig.googleMapsEmbedUrl}
                   className="w-full h-full border-0"
                   loading="lazy"
                   referrerPolicy="no-referrer-when-downgrade"

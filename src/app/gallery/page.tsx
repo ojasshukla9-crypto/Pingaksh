@@ -1,13 +1,11 @@
 import React from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
-import { prisma } from "@/lib/prisma";
+import { GALLERY_IMAGES } from "@/data/gallery";
 import { PublicShell } from "@/components/PublicShell";
 import { LightboxGallery } from "@/components/LightboxGallery";
 import { SectionHeader } from "@/components/Ornament";
 import { Reveal } from "@/components/MotionPrimitives";
-
-export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "Property Gallery",
@@ -15,12 +13,7 @@ export const metadata: Metadata = {
     "Browse authentic photographs of Pingaksh – A Boutique Stay in Badi, Udaipur: exterior facade, bedrooms, hand-painted interiors, dining hall, courtyard, and sunset rooftop.",
 };
 
-export default async function GalleryPage() {
-  const images = await prisma.galleryImage.findMany({
-    where: { isVisible: true },
-    orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
-  });
-
+export default function GalleryPage() {
   return (
     <PublicShell>
       <section className="relative overflow-hidden pt-28 pb-12 sm:pt-36 sm:pb-16 bg-ivory-deep border-b border-antique-gold/25">
@@ -49,7 +42,7 @@ export default async function GalleryPage() {
       <section className="py-14 sm:py-20 bg-ivory overflow-hidden">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <Reveal variant="fade-up">
-            <LightboxGallery images={images} showCategoryTabs />
+            <LightboxGallery images={GALLERY_IMAGES} showCategoryTabs />
           </Reveal>
         </div>
       </section>

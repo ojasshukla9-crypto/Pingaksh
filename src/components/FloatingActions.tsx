@@ -1,9 +1,9 @@
 "use client";
 
 import React from "react";
-import Link from "next/link";
-import { CalendarCheck } from "lucide-react";
-import { sanitizeWhatsAppDigits } from "@/lib/format";
+import { MessageCircle } from "lucide-react";
+import { WHATSAPP_GENERAL_MESSAGE } from "@/data/siteConfig";
+import { buildWhatsAppEnquiryUrl } from "@/lib/format";
 
 function WhatsAppIcon({ className = "w-6 h-6" }: { className?: string }) {
   return (
@@ -25,41 +25,31 @@ export function FloatingActions({
   whatsappNumber: string;
   propertyName: string;
 }) {
-  const digits = sanitizeWhatsAppDigits(whatsappNumber);
-  const waHref = digits
-    ? `https://wa.me/${digits}?text=${encodeURIComponent(
-        `Namaste ${propertyName}, I would like to enquire about room availability and rates.`
-      )}`
-    : "/contact#whatsapp-info";
+  const waHref = buildWhatsAppEnquiryUrl(
+    whatsappNumber,
+    `Namaste ${propertyName.split("–")[0]?.trim() || "Pingaksh"}, ${WHATSAPP_GENERAL_MESSAGE.replace(
+      /^Namaste Pingaksh,\s*/i,
+      ""
+    )}`
+  );
 
   return (
     <>
       {/* Floating WhatsApp Logo Button in Brand Walnut & Champagne Gold */}
       <div className="fixed bottom-20 sm:bottom-6 right-4 sm:right-6 z-40">
-        {digits ? (
-          <a
-            href={waHref}
-            target="_blank"
-            rel="noreferrer"
-            aria-label="Chat on WhatsApp"
-            title="Enquire on WhatsApp"
-            className="w-13 h-13 sm:w-14 sm:h-14 flex items-center justify-center bg-walnut hover:bg-walnut-deep text-champagne rounded-full border border-champagne/60 transition-transform hover:scale-105 shadow-md"
-          >
-            <WhatsAppIcon className="w-6 h-6 sm:w-7 sm:h-7" />
-          </a>
-        ) : (
-          <Link
-            href="/book?method=whatsapp"
-            aria-label="WhatsApp Booking Concierge"
-            title="Enquire on WhatsApp"
-            className="w-13 h-13 sm:w-14 sm:h-14 flex items-center justify-center bg-walnut hover:bg-walnut-deep text-champagne rounded-full border border-champagne/60 transition-transform hover:scale-105 shadow-md"
-          >
-            <WhatsAppIcon className="w-6 h-6 sm:w-7 sm:h-7" />
-          </Link>
-        )}
+        <a
+          href={waHref}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Chat on WhatsApp"
+          title="Enquire on WhatsApp"
+          className="w-13 h-13 sm:w-14 sm:h-14 flex items-center justify-center bg-walnut hover:bg-walnut-deep text-champagne rounded-full border border-champagne/60 transition-transform hover:scale-105 shadow-md"
+        >
+          <WhatsAppIcon className="w-6 h-6 sm:w-7 sm:h-7" />
+        </a>
       </div>
 
-      {/* Mobile Sticky Bottom Booking CTA */}
+      {/* Mobile Sticky Bottom WhatsApp Enquiry CTA */}
       <div className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-soft-cream/95 backdrop-blur-md border-t border-antique-gold/40 px-4 py-2.5 flex items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="font-serif text-sm tracking-[0.18em] text-walnut font-semibold truncate">
@@ -69,13 +59,15 @@ export function FloatingActions({
             Badi, Udaipur
           </p>
         </div>
-        <Link
-          href="/book"
-          className="inline-flex items-center gap-1.5 bg-walnut text-soft-cream px-4 py-2.5 rounded-sm text-xs tracking-[0.14em] uppercase font-semibold shrink-0"
+        <a
+          href={waHref}
+          target="_blank"
+          rel="noreferrer"
+          className="inline-flex items-center gap-1.5 bg-walnut hover:bg-walnut-deep text-soft-cream px-4 py-2.5 rounded-sm text-xs tracking-[0.12em] uppercase font-semibold shrink-0 transition-colors"
         >
-          <CalendarCheck className="w-3.5 h-3.5 text-champagne" />
-          Book Stay
-        </Link>
+          <MessageCircle className="w-3.5 h-3.5 text-champagne" />
+          Enquire on WhatsApp
+        </a>
       </div>
     </>
   );

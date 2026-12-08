@@ -1,9 +1,14 @@
 "use client";
 
 import React, { useState } from "react";
-import { useRouter } from "next/navigation";
 import { ArrowRight, ChevronDown, AlertCircle } from "lucide-react";
-import { addDaysDateStr, diffNights, todayDateStr } from "@/lib/format";
+import { siteConfig } from "@/data/siteConfig";
+import {
+  addDaysDateStr,
+  buildAvailabilityWhatsAppUrl,
+  diffNights,
+  todayDateStr,
+} from "@/lib/format";
 
 export interface RoomOption {
   id: string;
@@ -29,7 +34,6 @@ export function AvailabilitySearchWidget({
   initialRoomCategoryId?: string;
   variant?: "hero" | "inline";
 }) {
-  const router = useRouter();
   const today = todayDateStr();
   const [checkIn, setCheckIn] = useState(initialCheckIn || today);
   const [checkOut, setCheckOut] = useState(
@@ -64,15 +68,18 @@ export function AvailabilitySearchWidget({
       return;
     }
 
-    const params = new URLSearchParams({
+    const selectedRoom = rooms.find((r) => r.id === roomCategoryId);
+    const waUrl = buildAvailabilityWhatsAppUrl({
+      whatsappNumber: siteConfig.whatsappNumber,
       checkIn,
       checkOut,
-      adults: String(adults),
-      children: String(children),
-      rooms: String(roomsCount),
+      adults,
+      children,
+      roomsCount,
+      roomName: selectedRoom?.name,
     });
-    if (roomCategoryId) params.set("roomCategoryId", roomCategoryId);
-    router.push(`/book?${params.toString()}`);
+
+    window.open(waUrl, "_blank", "noopener,noreferrer");
   }
 
   const isHero = variant === "hero";

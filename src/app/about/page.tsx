@@ -2,12 +2,12 @@ import React from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, MessageCircle } from "lucide-react";
+import { siteConfig, WHATSAPP_GENERAL_MESSAGE } from "@/data/siteConfig";
+import { buildWhatsAppEnquiryUrl } from "@/lib/format";
 import { PublicShell } from "@/components/PublicShell";
 import { JaaliDivider, SectionHeader } from "@/components/Ornament";
 import { Reveal } from "@/components/MotionPrimitives";
-
-export const dynamic = "force-dynamic";
 
 export const metadata: Metadata = {
   title: "About Us",
@@ -15,7 +15,12 @@ export const metadata: Metadata = {
     "Discover the hospitality philosophy, contemporary Rajasthani architecture, and serene guest experience of Pingaksh – A Boutique Stay in Badi, Udaipur.",
 };
 
-export default async function AboutPage() {
+export default function AboutPage() {
+  const waHref = buildWhatsAppEnquiryUrl(
+    siteConfig.whatsappNumber,
+    WHATSAPP_GENERAL_MESSAGE
+  );
+
   return (
     <PublicShell>
       {/* Hero Banner */}
@@ -156,12 +161,15 @@ export default async function AboutPage() {
                   Explore Rooms
                   <ArrowRight className="w-4 h-4" />
                 </Link>
-                <Link
-                  href="/book"
+                <a
+                  href={waHref}
+                  target="_blank"
+                  rel="noreferrer"
                   className="inline-flex items-center gap-2 border border-maroon text-maroon hover:bg-maroon hover:text-ivory px-6 py-3 rounded-sm text-xs uppercase tracking-[0.16em] font-semibold transition-all duration-300 hover:-translate-y-0.5"
                 >
-                  Book Your Stay
-                </Link>
+                  <MessageCircle className="w-4 h-4" />
+                  Enquire on WhatsApp
+                </a>
               </div>
             </Reveal>
           </div>

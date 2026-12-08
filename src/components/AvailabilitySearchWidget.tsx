@@ -94,7 +94,7 @@ export function AvailabilitySearchWidget({
       }`}
     >
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[1.1fr_1.1fr_0.9fr_0.95fr_0.85fr_1.3fr_auto] gap-3.5 lg:gap-3 items-end">
-        <div>
+        <div className="min-w-0">
           <label className="block text-[10px] font-normal tracking-[0.2em] uppercase text-gold-tan mb-2">
             Check-In
           </label>
@@ -104,11 +104,11 @@ export function AvailabilitySearchWidget({
             value={checkIn}
             onChange={(e) => handleCheckInChange(e.target.value)}
             required
-            className="w-full h-12 px-3.5 bg-[#FCF7F0] border border-champagne/80 text-[13.5px] font-normal text-espresso focus:outline-none focus:border-walnut transition-colors"
+            className="w-full min-w-0 max-w-full box-border appearance-none h-12 px-3.5 bg-[#FCF7F0] border border-champagne/80 text-[13.5px] font-normal text-espresso focus:outline-none focus:border-walnut transition-colors"
           />
         </div>
 
-        <div>
+        <div className="min-w-0">
           <label className="block text-[10px] font-normal tracking-[0.2em] uppercase text-gold-tan mb-2">
             Check-Out
           </label>
@@ -121,7 +121,7 @@ export function AvailabilitySearchWidget({
               setError(null);
             }}
             required
-            className="w-full h-12 px-3.5 bg-[#FCF7F0] border border-champagne/80 text-[13.5px] font-normal text-espresso focus:outline-none focus:border-walnut transition-colors"
+            className="w-full min-w-0 max-w-full box-border appearance-none h-12 px-3.5 bg-[#FCF7F0] border border-champagne/80 text-[13.5px] font-normal text-espresso focus:outline-none focus:border-walnut transition-colors"
           />
         </div>
 

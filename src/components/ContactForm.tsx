@@ -172,7 +172,7 @@ export function ContactForm() {
       </div>
 
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end">
-        <div>
+        <div className="min-w-0">
           <label className="block text-xs font-semibold uppercase tracking-wider text-maroon mb-1.5 whitespace-nowrap">
             Preferred Check-In
           </label>
@@ -180,10 +180,10 @@ export function ContactForm() {
             type="date"
             value={checkIn}
             onChange={(e) => setCheckIn(e.target.value)}
-            className="w-full h-11 px-3 bg-white border border-sandstone-dark rounded-sm text-sm focus:outline-none focus:border-maroon"
+            className="w-full min-w-0 max-w-full box-border appearance-none h-11 px-3 bg-white border border-sandstone-dark rounded-sm text-sm focus:outline-none focus:border-maroon"
           />
         </div>
-        <div>
+        <div className="min-w-0">
           <label className="block text-xs font-semibold uppercase tracking-wider text-maroon mb-1.5 whitespace-nowrap">
             Preferred Check-Out
           </label>
@@ -191,10 +191,10 @@ export function ContactForm() {
             type="date"
             value={checkOut}
             onChange={(e) => setCheckOut(e.target.value)}
-            className="w-full h-11 px-3 bg-white border border-sandstone-dark rounded-sm text-sm focus:outline-none focus:border-maroon"
+            className="w-full min-w-0 max-w-full box-border appearance-none h-11 px-3 bg-white border border-sandstone-dark rounded-sm text-sm focus:outline-none focus:border-maroon"
           />
         </div>
-        <div>
+        <div className="min-w-0">
           <label className="block text-xs font-semibold uppercase tracking-wider text-maroon mb-1.5 whitespace-nowrap">
             Total Guests
           </label>
@@ -205,7 +205,7 @@ export function ContactForm() {
             value={guests}
             onChange={(e) => setGuests(e.target.value)}
             placeholder="e.g. 2"
-            className="w-full h-11 px-3 bg-white border border-sandstone-dark rounded-sm text-sm focus:outline-none focus:border-maroon"
+            className="w-full min-w-0 max-w-full box-border h-11 px-3 bg-white border border-sandstone-dark rounded-sm text-sm focus:outline-none focus:border-maroon"
           />
         </div>
       </div>

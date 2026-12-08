@@ -68,7 +68,8 @@ body {
 input[type="date"] {
   -webkit-appearance: none;
   appearance: none;
-  display: block;
+  display: flex;
+  align-items: center;
   width: 100%;
   min-width: 0;
   max-width: 100%;
@@ -76,6 +77,17 @@ input[type="date"] {
 }
 
 input[type="date"]::-webkit-date-and-time-value {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  text-align: left;
+}
+
+input[type="date"]::-webkit-datetime-edit {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  padding: 0;
   text-align: left;
 }
 

@@ -76,7 +76,7 @@ export default function HomePage() {
                 className="inline-flex items-center gap-2.5 bg-walnut hover:bg-walnut-deep text-soft-cream border border-champagne/60 px-7 py-3.5 rounded-sm text-xs sm:text-sm font-semibold tracking-[0.16em] uppercase transition-all duration-300 hover:-translate-y-0.5"
               >
                 <MessageCircle className="w-4 h-4 text-champagne" />
-                Enquire on WhatsApp
+                Enquire Now
               </a>
               <Link
                 href="/rooms"
@@ -247,7 +247,7 @@ export default function HomePage() {
                         rel="noreferrer"
                         className="inline-flex items-center gap-2 bg-maroon hover:bg-maroon-deep text-ivory px-5 py-2.5 rounded-sm text-xs uppercase tracking-[0.14em] font-semibold transition-all duration-300 hover:-translate-y-0.5"
                       >
-                        Check Availability on WhatsApp
+                        Enquire Now
                         <ArrowRight className="w-3.5 h-3.5" />
                       </a>
                     </div>
@@ -449,7 +449,7 @@ export default function HomePage() {
                     href="/contact"
                     className="inline-flex items-center gap-2 border border-walnut text-walnut hover:bg-walnut hover:text-soft-cream px-6 py-3 rounded-sm text-xs uppercase tracking-[0.16em] font-semibold transition-all duration-300 hover:-translate-y-0.5"
                   >
-                    Enquire With Us
+                    Enquire Now
                   </Link>
                 </div>
               </Reveal>

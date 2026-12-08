@@ -88,7 +88,7 @@ export default function ContactPage() {
                       className="inline-flex items-center gap-2 mt-2.5 px-4 py-2 bg-walnut hover:bg-walnut-deep text-soft-cream text-xs uppercase tracking-wider font-semibold rounded-sm transition-all duration-300 hover:-translate-y-0.5"
                     >
                       <MessageCircle className="w-3.5 h-3.5 shrink-0" />
-                      Message Us on WhatsApp
+                      Enquire Now
                     </a>
                   </div>
                 </div>

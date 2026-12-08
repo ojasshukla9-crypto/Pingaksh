@@ -113,7 +113,7 @@ export function Navbar({
               }`}
             >
               <MessageCircle className="w-3.5 h-3.5" />
-              Enquire on WhatsApp
+              Enquire Now
             </a>
 
             <button
@@ -164,7 +164,7 @@ export function Navbar({
               className="mt-2 inline-flex items-center justify-center gap-2 px-5 py-3 bg-walnut text-soft-cream text-xs tracking-[0.14em] uppercase font-semibold rounded-sm"
             >
               <MessageCircle className="w-4 h-4" />
-              Enquire on WhatsApp
+              Enquire Now
             </a>
           </nav>
         </div>

@@ -236,7 +236,7 @@ export function ContactForm() {
         className="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-maroon hover:bg-maroon-deep text-ivory px-7 py-3.5 rounded-sm text-xs uppercase tracking-[0.16em] font-semibold transition-colors cursor-pointer"
       >
         <MessageCircle className="w-4 h-4" />
-        Send Enquiry on WhatsApp
+        Enquire Now
       </button>
     </form>
   );

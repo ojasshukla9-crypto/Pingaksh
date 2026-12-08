@@ -168,7 +168,7 @@ export default function AboutPage() {
                   className="inline-flex items-center gap-2 border border-maroon text-maroon hover:bg-maroon hover:text-ivory px-6 py-3 rounded-sm text-xs uppercase tracking-[0.16em] font-semibold transition-all duration-300 hover:-translate-y-0.5"
                 >
                   <MessageCircle className="w-4 h-4" />
-                  Enquire on WhatsApp
+                  Enquire Now
                 </a>
               </div>
             </Reveal>

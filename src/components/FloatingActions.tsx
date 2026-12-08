@@ -42,7 +42,7 @@ export function FloatingActions({
           target="_blank"
           rel="noreferrer"
           aria-label="Chat on WhatsApp"
-          title="Enquire on WhatsApp"
+          title="Enquire Now"
           className="w-13 h-13 sm:w-14 sm:h-14 flex items-center justify-center bg-walnut hover:bg-walnut-deep text-champagne rounded-full border border-champagne/60 transition-transform hover:scale-105 shadow-md"
         >
           <WhatsAppIcon className="w-6 h-6 sm:w-7 sm:h-7" />
@@ -66,7 +66,7 @@ export function FloatingActions({
           className="inline-flex items-center gap-1.5 bg-walnut hover:bg-walnut-deep text-soft-cream px-4 py-2.5 rounded-sm text-xs tracking-[0.12em] uppercase font-semibold shrink-0 transition-colors"
         >
           <MessageCircle className="w-3.5 h-3.5 text-champagne" />
-          Enquire on WhatsApp
+          Enquire Now
         </a>
       </div>
     </>

@@ -108,7 +108,7 @@ export default function RoomsPage() {
                             <span>For best prices</span>
                           </a>
                           <span className="mt-1.5 text-[11px] text-muted-ink tracking-[0.03em]">
-                            Direct WhatsApp Desk
+                            Enquire Now
                           </span>
                         </div>
                       </div>
@@ -156,7 +156,7 @@ export default function RoomsPage() {
                             Enquiry
                           </span>
                           <p className="text-xs sm:text-[13px] font-semibold text-espresso">
-                            WhatsApp Desk
+                            Enquire Now
                           </p>
                         </div>
                       </div>
@@ -207,7 +207,7 @@ export default function RoomsPage() {
                           className="h-11 px-6 bg-maroon hover:bg-maroon-deep text-ivory rounded-sm text-[11px] uppercase tracking-[0.16em] font-semibold inline-flex items-center justify-center gap-2 transition-colors shadow-sm"
                         >
                           <MessageCircle className="w-3.5 h-3.5 text-champagne shrink-0" />
-                          Enquire About This Room
+                          Enquire Now
                           <ArrowRight className="w-4 h-4" />
                         </a>
                       </div>

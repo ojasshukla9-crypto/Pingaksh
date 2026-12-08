@@ -29,10 +29,6 @@ export const metadata: Metadata = {
   },
   description:
     "Pingaksh – A Boutique Stay at Tiger Hills, Badi, Udaipur, Rajasthan. Contemporary royal Rajasthani hospitality featuring hand-painted ceilings, sandstone courtyards, Aravalli mountain sunset views, and direct WhatsApp enquiries.",
-  icons: {
-    icon: "/images/logo.png",
-    apple: "/images/logo.png",
-  },
   keywords: [
     "Boutique stay in Udaipur",
     "Hotels in Udaipur",

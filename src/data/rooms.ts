@@ -38,26 +38,26 @@ export const ROOM_CATEGORIES: RoomCategoryData[] = [
       "Private En-suite Bathroom",
       "Aravalli Hill Views",
     ],
-    featuredImage: "/images/property/the-mandala-room.jpg",
+    featuredImage: "/images/property/the-mandala-room.webp",
     featuredObjectClass: "object-top",
     galleryPhotos: [
       {
-        src: "/images/property/rooms-mandala-r1.jpg",
+        src: "/images/property/rooms-mandala-r1.webp",
         alt: "The Mandala Room full bedroom interior with hand-painted ceiling",
         objectClass: "object-center",
       },
       {
-        src: "/images/property/rooms-mandala-r2.jpg",
+        src: "/images/property/rooms-mandala-r2.webp",
         alt: "The Mandala Room king bed and classic monochrome flooring",
         objectClass: "object-center",
       },
       {
-        src: "/images/property/rooms-mandala-r4.jpg",
+        src: "/images/property/rooms-mandala-r4.webp",
         alt: "The Mandala Room complimentary tea and coffee beverage tray",
         objectClass: "object-[50%_62%]",
       },
       {
-        src: "/images/property/rooms-mandala-r5.jpg",
+        src: "/images/property/rooms-mandala-r5.webp",
         alt: "The Mandala Room private en-suite bathroom vanity",
         objectClass: "object-center",
       },
@@ -82,26 +82,26 @@ export const ROOM_CATEGORIES: RoomCategoryData[] = [
       "Split Air Conditioning",
       "Private En-suite Bathroom",
     ],
-    featuredImage: "/images/property/botanical-fresco-room.jpg",
+    featuredImage: "/images/property/botanical-fresco-room.webp",
     featuredObjectClass: "object-[65%_50%]",
     galleryPhotos: [
       {
-        src: "/images/property/rooms-fresco-d1.jpg",
+        src: "/images/property/rooms-fresco-d1.webp",
         alt: "Botanical Fresco Deluxe Room with floral painted ceiling and Aravalli window view",
         objectClass: "object-[55%_55%]",
       },
       {
-        src: "/images/property/rooms-fresco-d2.jpg",
+        src: "/images/property/rooms-fresco-d2.webp",
         alt: "Botanical Fresco Deluxe Room king bed, window greens, and media console",
         objectClass: "object-center",
       },
       {
-        src: "/images/property/rooms-fresco-d3.jpg",
+        src: "/images/property/rooms-fresco-d3.webp",
         alt: "Botanical Fresco Deluxe Room writing desk, carved wooden chair, and TV wall",
         objectClass: "object-center",
       },
       {
-        src: "/images/property/rooms-fresco-d4.jpg",
+        src: "/images/property/rooms-fresco-d4.webp",
         alt: "Botanical Fresco wing corridor with chandelier and peacock artworks",
         objectClass: "object-center",
       },

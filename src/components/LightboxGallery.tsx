@@ -1,8 +1,9 @@
 "use client";
 
 import React, { useCallback, useEffect, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import Image from "next/image";
-import { ChevronLeft, ChevronRight, X, Expand } from "lucide-react";
+import { X, Expand, Loader2, RefreshCw } from "lucide-react";
 
 export interface GalleryItem {
   id: string;
@@ -35,27 +36,58 @@ export function LightboxGallery({
 }) {
   const [selectedCategory, setSelectedCategory] = useState("All");
   const [activeIndex, setActiveIndex] = useState<number | null>(null);
+  const [statusMap, setStatusMap] = useState<Record<string, "loaded" | "error">>({});
+  const [dragOffset, setDragOffset] = useState(0);
   const touchStartX = useRef<number | null>(null);
+  const touchCurrentX = useRef<number | null>(null);
 
   const filtered =
     selectedCategory === "All"
       ? images
       : images.filter((img) => img.category === selectedCategory);
 
-  const openAt = (idx: number) => setActiveIndex(idx);
-  const close = useCallback(() => setActiveIndex(null), []);
+  const openAt = (idx: number) => {
+    setDragOffset(0);
+    setActiveIndex(idx);
+  };
+  const close = useCallback(() => {
+    setDragOffset(0);
+    setActiveIndex(null);
+  }, []);
 
   const prev = useCallback(() => {
+    setDragOffset(0);
     setActiveIndex((curr) =>
       curr === null ? null : (curr - 1 + filtered.length) % filtered.length
     );
   }, [filtered.length]);
 
   const next = useCallback(() => {
+    setDragOffset(0);
     setActiveIndex((curr) =>
       curr === null ? null : (curr + 1) % filtered.length
     );
   }, [filtered.length]);
+
+  const markLoaded = useCallback((url: string) => {
+    setStatusMap((prevMap) =>
+      prevMap[url] === "loaded" ? prevMap : { ...prevMap, [url]: "loaded" }
+    );
+  }, []);
+
+  const markError = useCallback((url: string) => {
+    setStatusMap((prevMap) =>
+      prevMap[url] === "error" ? prevMap : { ...prevMap, [url]: "error" }
+    );
+  }, []);
+
+  const retryImage = useCallback((url: string) => {
+    setStatusMap((prevMap) => {
+      const nextMap = { ...prevMap };
+      delete nextMap[url];
+      return nextMap;
+    });
+  }, []);
 
   useEffect(() => {
     if (activeIndex === null) return;
@@ -64,10 +96,13 @@ export function LightboxGallery({
       if (e.key === "ArrowLeft") prev();
       if (e.key === "ArrowRight") next();
     };
+    const prevOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    document.documentElement.dataset.lightboxOpen = "true";
     window.addEventListener("keydown", onKeyDown);
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = prevOverflow;
+      delete document.documentElement.dataset.lightboxOpen;
       window.removeEventListener("keydown", onKeyDown);
     };
   }, [activeIndex, close, prev, next]);
@@ -77,6 +112,7 @@ export function LightboxGallery({
   );
 
   const activeImage = activeIndex !== null ? filtered[activeIndex] : null;
+  const activeStatus = activeImage ? statusMap[activeImage.imageUrl] : undefined;
 
   return (
     <div>
@@ -92,7 +128,7 @@ export function LightboxGallery({
                   setSelectedCategory(cat);
                   setActiveIndex(null);
                 }}
-                className={`px-4 py-2 text-xs tracking-[0.14em] uppercase rounded-sm border transition-all cursor-pointer ${
+                className={`px-4 py-2 text-xs tracking-[0.14em] uppercase rounded-sm border transition-colors cursor-pointer ${
                   active
                     ? "bg-maroon text-ivory border-maroon shadow-sm"
                     : "bg-ivory-deep text-charcoal/80 border-gold/30 hover:border-maroon/50 hover:text-maroon"
@@ -118,10 +154,12 @@ export function LightboxGallery({
                 src={item.imageUrl}
                 alt={item.altText}
                 fill
-                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                loading="lazy"
+                quality={80}
+                sizes="(max-width: 640px) 94vw, (max-width: 1024px) 47vw, 31vw"
                 className="object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-charcoal/65 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end justify-between p-4">
+              <div className="hidden sm:flex absolute inset-0 bg-gradient-to-t from-charcoal/65 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 items-end justify-between p-4">
                 <span className="text-[11px] uppercase tracking-[0.18em] text-sandstone font-medium">
                   {item.category}
                 </span>
@@ -145,97 +183,100 @@ export function LightboxGallery({
         ))}
       </div>
 
-      {/* Full-Screen Lightbox with Mobile Swipe */}
-      {activeImage ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-label={activeImage.title}
-          data-lenis-prevent=""
-          className="fixed inset-0 z-50 bg-charcoal/95 backdrop-blur-md flex flex-col justify-between p-4 sm:p-6 animate-[fadeScaleIn_0.28s_cubic-bezier(0.22,1,0.36,1)]"
-          onTouchStart={(e) => {
-            touchStartX.current = e.touches[0]?.clientX ?? null;
-          }}
-          onTouchEnd={(e) => {
-            if (touchStartX.current === null) return;
-            const endX = e.changedTouches[0]?.clientX ?? touchStartX.current;
-            const delta = endX - touchStartX.current;
-            if (delta > 45) prev();
-            else if (delta < -45) next();
-            touchStartX.current = null;
-          }}
-        >
-          <div className="flex items-center justify-between text-ivory">
-            <div>
-              <p className="text-[10px] uppercase tracking-[0.25em] text-sandstone">
-                {activeImage.category} · {(activeIndex ?? 0) + 1} / {filtered.length}
-              </p>
-              <h3 className="font-serif text-xl sm:text-2xl text-ivory">{activeImage.title}</h3>
-            </div>
-            <button
-              type="button"
-              onClick={close}
-              aria-label="Close lightbox"
-              className="p-2.5 rounded-full bg-ivory/10 hover:bg-ivory/20 text-ivory transition-colors cursor-pointer"
+      {activeImage && typeof document !== "undefined"
+        ? createPortal(
+            <div
+              role="dialog"
+              aria-modal="true"
+              aria-label={activeImage.title}
+              data-lenis-prevent=""
+              style={{ touchAction: "pan-y" }}
+              className="fixed inset-0 z-[9999] w-screen h-[100dvh] bg-black flex items-center justify-center overflow-hidden select-none"
+              onTouchStart={(e) => {
+                const x = e.touches[0]?.clientX ?? null;
+                touchStartX.current = x;
+                touchCurrentX.current = x;
+                setDragOffset(0);
+              }}
+              onTouchMove={(e) => {
+                if (touchStartX.current === null) return;
+                const x = e.touches[0]?.clientX ?? touchStartX.current;
+                touchCurrentX.current = x;
+                const delta = x - touchStartX.current;
+                setDragOffset(Math.max(-120, Math.min(120, delta * 0.45)));
+              }}
+              onTouchEnd={() => {
+                if (touchStartX.current !== null && touchCurrentX.current !== null) {
+                  const delta = touchCurrentX.current - touchStartX.current;
+                  if (delta > 45) prev();
+                  else if (delta < -45) next();
+                }
+                touchStartX.current = null;
+                touchCurrentX.current = null;
+                setDragOffset(0);
+              }}
             >
-              <X className="w-5 h-5" />
-            </button>
-          </div>
-
-          <div className="relative flex-1 my-4 flex items-center justify-center max-w-6xl w-full mx-auto">
-            <button
-              type="button"
-              onClick={prev}
-              aria-label="Previous image"
-              className="hidden sm:flex absolute left-2 z-10 p-3 rounded-full bg-charcoal/70 hover:bg-maroon text-ivory border border-ivory/20 transition-colors cursor-pointer"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-
-            <div className="relative w-full h-[65vh] sm:h-[74vh]">
-              <Image
-                src={activeImage.imageUrl}
-                alt={activeImage.altText}
-                fill
-                sizes="100vw"
-                className="object-contain"
-                priority
-              />
-            </div>
-
-            <button
-              type="button"
-              onClick={next}
-              aria-label="Next image"
-              className="hidden sm:flex absolute right-2 z-10 p-3 rounded-full bg-charcoal/70 hover:bg-maroon text-ivory border border-ivory/20 transition-colors cursor-pointer"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
-
-          <div className="flex flex-col sm:flex-row items-center justify-between gap-3 max-w-4xl mx-auto w-full text-center sm:text-left">
-            <p className="text-xs sm:text-sm text-ivory/80">
-              {activeImage.caption || activeImage.altText}
-            </p>
-            <div className="flex sm:hidden items-center gap-4">
               <button
                 type="button"
-                onClick={prev}
-                className="px-4 py-2 rounded-sm bg-ivory/15 text-ivory text-xs uppercase tracking-wider"
+                onClick={close}
+                aria-label="Close photograph viewer"
+                className="fixed top-[max(1rem,env(safe-area-inset-top))] right-[max(1rem,env(safe-area-inset-right))] z-[10000] w-10 h-10 flex items-center justify-center rounded-full bg-black/60 hover:bg-black/85 text-white border border-white/30 transition-colors cursor-pointer"
               >
-                Prev
+                <X className="w-5 h-5" />
               </button>
-              <button
-                type="button"
-                onClick={next}
-                className="px-4 py-2 rounded-sm bg-ivory/15 text-ivory text-xs uppercase tracking-wider"
-              >
-                Next
-              </button>
-            </div>
-          </div>
-        </div>
-      ) : null}
+
+              {activeStatus !== "loaded" && activeStatus !== "error" ? (
+                <div
+                  className="absolute inset-0 flex items-center justify-center pointer-events-none"
+                  aria-hidden="true"
+                >
+                  <Loader2 className="w-7 h-7 text-white/75 animate-spin" />
+                </div>
+              ) : null}
+
+              {activeStatus === "error" ? (
+                <div className="relative z-10 text-center px-6 text-white/90 space-y-3">
+                  <p className="text-sm">Could not load this photograph.</p>
+                  <button
+                    type="button"
+                    onClick={() => retryImage(activeImage.imageUrl)}
+                    className="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-white/15 hover:bg-white/25 text-xs uppercase tracking-wider text-white cursor-pointer"
+                  >
+                    <RefreshCw className="w-3.5 h-3.5" />
+                    Retry
+                  </button>
+                </div>
+              ) : (
+                <div
+                  style={{
+                    transform: dragOffset !== 0 ? `translate3d(${dragOffset}px, 0, 0)` : undefined,
+                  }}
+                  className="relative w-[calc(100vw-0.5rem)] h-[calc(100dvh-0.5rem)] sm:w-[calc(100vw-3rem)] sm:h-[calc(100dvh-3rem)] transition-transform duration-150 ease-out"
+                >
+                  <Image
+                    key={activeImage.imageUrl}
+                    ref={(node) => {
+                      if (node?.complete && node.naturalWidth > 0) {
+                        markLoaded(activeImage.imageUrl);
+                      }
+                    }}
+                    src={activeImage.imageUrl}
+                    alt={activeImage.altText}
+                    fill
+                    sizes="100vw"
+                    quality={80}
+                    decoding="async"
+                    priority
+                    onLoad={() => markLoaded(activeImage.imageUrl)}
+                    onError={() => markError(activeImage.imageUrl)}
+                    className="object-contain select-none"
+                  />
+                </div>
+              )}
+            </div>,
+            document.body
+          )
+        : null}
     </div>
   );
 }

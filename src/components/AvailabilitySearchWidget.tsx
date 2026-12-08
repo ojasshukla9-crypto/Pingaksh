@@ -89,7 +89,7 @@ export function AvailabilitySearchWidget({
       onSubmit={handleSubmit}
       className={`w-full ${
         isHero
-          ? "bg-soft-cream/95 backdrop-blur-md border border-antique-gold/50 px-5 py-5 sm:px-7 sm:py-6 text-espresso"
+          ? "bg-soft-cream/95 sm:backdrop-blur-md border border-antique-gold/50 px-5 py-5 sm:px-7 sm:py-6 text-espresso"
           : "bg-warm-ivory border border-antique-gold/45 px-5 py-5 text-espresso"
       }`}
     >

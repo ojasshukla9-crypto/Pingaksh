@@ -34,6 +34,9 @@ yarn-error.log*
 .env*
 !.env.example
 
+# original unoptimized asset backups
+/assets-originals/
+
 # vercel
 .vercel
 

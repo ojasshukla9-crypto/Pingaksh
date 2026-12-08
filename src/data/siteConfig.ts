@@ -46,7 +46,7 @@ export const siteConfig: SiteConfig = {
   heroHeadline: "Where Heritage Meets Serenity.",
   heroSubcopy:
     "An intimate stay shaped by Rajasthani artistry, timeless architecture and the quiet beauty of the Aravallis.",
-  heroImageUrl: "/images/property/about-exterior-sunset.jpg",
+  heroImageUrl: "/images/property/about-exterior-sunset.webp",
   aboutHeadline: "Inspired by the Artistry of Mewar",
   aboutStory:
     "Set among the greenery and Aravalli hills of Tiger Hills, Badi, Pingaksh offers a quieter perspective of Udaipur, shaped by regional craftsmanship and considered design.",

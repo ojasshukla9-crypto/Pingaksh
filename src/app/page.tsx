@@ -20,6 +20,7 @@ import { AvailabilitySearchWidget } from "@/components/AvailabilitySearchWidget"
 import { JaaliDivider, SectionHeader } from "@/components/Ornament";
 import { ScrollRevealHeading } from "@/components/ScrollRevealHeading";
 import { Reveal } from "@/components/MotionPrimitives";
+import { HeroBackgroundVideo } from "@/components/HeroBackgroundVideo";
 
 export default function HomePage() {
   const generalWaUrl = buildWhatsAppEnquiryUrl(
@@ -36,21 +37,14 @@ export default function HomePage() {
           alt="Pingaksh – A Boutique Stay exterior facade illuminated at dusk in Badi, Udaipur"
           fill
           priority
+          quality={82}
           sizes="100vw"
           className="object-cover object-center"
         />
-        <video
-          autoPlay
-          muted
-          loop
-          playsInline
-          preload="auto"
+        <HeroBackgroundVideo
+          src="/videos/pingaksh-hero.mp4"
           poster={siteConfig.heroImageUrl}
-          aria-hidden="true"
-          className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none"
-        >
-          <source src="/videos/pingaksh-hero.mp4" type="video/mp4" />
-        </video>
+        />
         <div
           className="absolute inset-0 bg-gradient-to-t from-charcoal/90 via-charcoal/50 to-charcoal/60"
           aria-hidden="true"
@@ -80,7 +74,7 @@ export default function HomePage() {
               </a>
               <Link
                 href="/rooms"
-                className="inline-flex items-center gap-2 bg-ivory/10 hover:bg-ivory/20 backdrop-blur-sm text-ivory border border-ivory/35 px-6 py-3.5 rounded-sm text-xs sm:text-sm font-medium tracking-[0.14em] uppercase transition-all duration-300 hover:-translate-y-0.5"
+                className="inline-flex items-center gap-2 bg-ivory/10 hover:bg-ivory/20 sm:backdrop-blur-sm text-ivory border border-ivory/35 px-6 py-3.5 rounded-sm text-xs sm:text-sm font-medium tracking-[0.14em] uppercase transition-all duration-300 hover:-translate-y-0.5"
               >
                 Explore Rooms
               </Link>
@@ -137,7 +131,8 @@ export default function HomePage() {
                   src="/images/property/interiors-paintings-console.webp"
                   alt="Rajasthani framed artworks above handcrafted tile-inlay wooden console at Pingaksh"
                   fill
-                  sizes="(max-width: 1024px) 50vw, 25vw"
+                  quality={80}
+                  sizes="(max-width: 1024px) 46vw, 24vw"
                   className="object-cover"
                 />
               </Reveal>
@@ -147,10 +142,11 @@ export default function HomePage() {
                 className="relative aspect-[3/4] royal-frame luxury-card rounded-sm overflow-hidden image-zoom-hover mb-6"
               >
                 <Image
-                  src="/images/property/interiors-nandi-corridor.jpg"
+                  src="/images/property/interiors-nandi-corridor.webp"
                   alt="Sculpted Nandi centerpiece on brass-inlaid console along the chandelier corridor at Pingaksh"
                   fill
-                  sizes="(max-width: 1024px) 50vw, 25vw"
+                  quality={80}
+                  sizes="(max-width: 1024px) 46vw, 24vw"
                   className="object-cover object-center"
                 />
               </Reveal>
@@ -187,7 +183,8 @@ export default function HomePage() {
                           src={room.featuredImage}
                           alt={`${room.name} at Pingaksh – A Boutique Stay`}
                           fill
-                          sizes="(max-width: 768px) 100vw, 50vw"
+                          quality={80}
+                          sizes="(max-width: 768px) 94vw, 48vw"
                           className={`object-cover ${room.featuredObjectClass}`}
                         />
                       </div>
@@ -267,9 +264,10 @@ export default function HomePage() {
         >
           <div className="relative h-full w-full max-w-5xl mx-auto [mask-image:linear-gradient(to_right,transparent,black_18%,black_82%,transparent)]">
             <Image
-              src="/images/property/badi-arches-bg.jpg"
+              src="/images/property/badi-arches-bg.webp"
               alt=""
               fill
+              quality={75}
               sizes="(max-width: 1024px) 100vw, 1024px"
               className="object-contain object-center opacity-55 banner-drift"
             />
@@ -313,7 +311,7 @@ export default function HomePage() {
               },
             ].map((item, idx) => (
               <Reveal key={item.title} variant="fade-up" delay={idx * 90} className="h-full">
-                <div className="h-full p-6 rounded-sm bg-espresso/75 backdrop-blur-sm border border-champagne/40 luxury-card flex flex-col">
+                <div className="h-full p-6 rounded-sm bg-espresso/80 sm:backdrop-blur-sm border border-champagne/40 luxury-card flex flex-col">
                   <item.icon className="w-6 h-6 text-champagne mb-4 shrink-0" />
                   <h3 className="font-serif text-xl text-soft-cream font-semibold">
                     {item.title}
@@ -342,21 +340,21 @@ export default function HomePage() {
           <div className="mt-12 grid grid-cols-1 lg:grid-cols-3 gap-6">
             {[
               {
-                img: "/images/property/dining-hall-hq.jpg",
+                img: "/images/property/dining-hall-hq.webp",
                 label: "FORMAL DINING HALL",
                 title: "Emerald Dining Room",
                 desc: "A thoughtfully appointed dining room with framed Rajasthani paintings, carved wooden chairs, brass ceiling fans and coffered pendant lighting, opening onto the courtyard.",
                 pos: "object-center",
               },
               {
-                img: "/images/property/conservatory-lounge-hq.jpg",
+                img: "/images/property/conservatory-lounge-hq.webp",
                 label: "GLASS CONSERVATORY",
                 title: "Hill-View Lounge Seating",
                 desc: "Arched steel-and-glass windows frame the Aravalli hills, while sculpted wooden drum tables and indoor palms lend the lounge a calm, warm, welcoming atmosphere.",
                 pos: "object-[50%_55%]",
               },
               {
-                img: "/images/property/courtyard-hq.jpg",
+                img: "/images/property/courtyard-hq.webp",
                 label: "SANDSTONE COURTYARD",
                 title: "Open-Air Courtyard",
                 desc: "Textured stone walls, potted greenery and classic monochrome checkered flooring create an inviting open-air passage connecting the dining room with the upper terrace.",
@@ -370,7 +368,8 @@ export default function HomePage() {
                       src={space.img}
                       alt={space.title}
                       fill
-                      sizes="(max-width: 1024px) 100vw, 33vw"
+                      quality={80}
+                      sizes="(max-width: 1024px) 94vw, 31vw"
                       className={`object-cover ${space.pos}`}
                     />
                   </div>
@@ -403,10 +402,11 @@ export default function HomePage() {
                 className="relative aspect-[4/3] sm:aspect-[3/4] royal-frame luxury-card rounded-sm overflow-hidden image-zoom-hover"
               >
                 <Image
-                  src="/images/property/rooftop-sunset-hq.jpg"
+                  src="/images/property/rooftop-sunset-hq.webp"
                   alt="Pingaksh rooftop terrace overlooking golden hour sunset in Badi, Udaipur"
                   fill
-                  sizes="(max-width: 1024px) 100vw, 32vw"
+                  quality={80}
+                  sizes="(max-width: 1024px) 94vw, 32vw"
                   className="object-cover object-[28%_50%]"
                 />
               </Reveal>
@@ -416,10 +416,11 @@ export default function HomePage() {
                 className="relative aspect-[4/3] sm:aspect-[3/4] royal-frame luxury-card rounded-sm overflow-hidden image-zoom-hover"
               >
                 <Image
-                  src="/images/property/mountain-sunset-hq.jpg"
+                  src="/images/property/mountain-sunset-hq.webp"
                   alt="Aravalli mountain sunset panorama viewed from Pingaksh in Badi, Udaipur"
                   fill
-                  sizes="(max-width: 1024px) 100vw, 32vw"
+                  quality={80}
+                  sizes="(max-width: 1024px) 94vw, 32vw"
                   className="object-cover object-center"
                 />
               </Reveal>

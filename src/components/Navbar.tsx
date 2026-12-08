@@ -48,7 +48,7 @@ export function Navbar({
       className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] ${
         useTransparent
           ? "bg-gradient-to-b from-espresso/75 via-espresso/35 to-transparent text-soft-cream"
-          : "bg-soft-cream/95 backdrop-blur-md text-espresso border-b border-antique-gold/35 shadow-[0_4px_20px_-14px_rgba(45,22,6,0.25)]"
+          : "bg-soft-cream/95 sm:backdrop-blur-md text-espresso border-b border-antique-gold/35 shadow-[0_4px_20px_-14px_rgba(45,22,6,0.25)]"
       }`}
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -63,7 +63,7 @@ export function Navbar({
             }`}
           >
             <Image
-              src="/images/logo.png"
+              src="/images/logo.webp"
               alt={`${propertyName} – ${tagline}`}
               width={148}
               height={72}

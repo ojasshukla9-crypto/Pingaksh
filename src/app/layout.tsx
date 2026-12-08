@@ -52,7 +52,7 @@ export const metadata: Metadata = {
       "Intimate boutique accommodation in Badi, Udaipur with hand-painted Rajasthani interiors, dining conservatory, and rooftop Aravalli sunset views.",
     images: [
       {
-        url: "/images/property/about-exterior-sunset.jpg",
+        url: "/images/property/about-exterior-sunset.webp",
         width: 1024,
         height: 683,
         alt: "Pingaksh – A Boutique Stay exterior in Badi, Udaipur",
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
     title: "Pingaksh – A Boutique Stay | Badi, Udaipur",
     description:
       "Experience the charm of Udaipur at Pingaksh – A Boutique Stay in Badi.",
-    images: ["/images/property/about-exterior-sunset.jpg"],
+    images: ["/images/property/about-exterior-sunset.webp"],
   },
 };
 

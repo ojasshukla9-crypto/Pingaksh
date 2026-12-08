@@ -13,15 +13,16 @@ export function SmoothScrollProvider({
   const pathname = usePathname();
 
   useEffect(() => {
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const finePointer = window.matchMedia("(pointer: fine)").matches;
+    if (reducedMotion || !finePointer) {
       return;
     }
 
     const lenis = new Lenis({
-      lerp: 0.075,
+      lerp: 0.08,
       smoothWheel: true,
       wheelMultiplier: 0.92,
-      touchMultiplier: 1.0,
       anchors: true,
     });
 
@@ -35,7 +36,20 @@ export function SmoothScrollProvider({
 
     rafId = window.requestAnimationFrame(raf);
 
+    const observer = new MutationObserver(() => {
+      if (document.documentElement.dataset.lightboxOpen === "true") {
+        lenis.stop();
+      } else {
+        lenis.start();
+      }
+    });
+    observer.observe(document.documentElement, {
+      attributes: true,
+      attributeFilter: ["data-lightbox-open"],
+    });
+
     return () => {
+      observer.disconnect();
       window.cancelAnimationFrame(rafId);
       lenis.destroy();
       lenisRef.current = null;

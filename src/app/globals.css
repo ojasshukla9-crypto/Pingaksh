@@ -125,8 +125,8 @@ input[type="date"]::-webkit-datetime-edit {
 
 @keyframes heroRise {
   from {
-    opacity: 0;
-    transform: translateY(20px);
+    opacity: 0.99;
+    transform: translateY(10px);
   }
   to {
     opacity: 1;
@@ -150,39 +150,39 @@ input[type="date"]::-webkit-datetime-edit {
     transform: scale(1);
   }
   50% {
-    transform: scale(1.035);
+    transform: scale(1.03);
   }
   100% {
     transform: scale(1);
   }
 }
 
-.hero-stagger > * {
-  opacity: 0;
-  animation: heroRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-}
+@media (min-width: 768px) {
+  .hero-stagger > * {
+    animation: heroRise 0.65s cubic-bezier(0.22, 1, 0.36, 1) backwards;
+  }
 
-.hero-stagger > *:nth-child(1) {
-  animation-delay: 80ms;
-}
-.hero-stagger > *:nth-child(2) {
-  animation-delay: 180ms;
-}
-.hero-stagger > *:nth-child(3) {
-  animation-delay: 280ms;
-}
-.hero-stagger > *:nth-child(4) {
-  animation-delay: 380ms;
-}
+  .hero-stagger > *:nth-child(1) {
+    animation-delay: 40ms;
+  }
+  .hero-stagger > *:nth-child(2) {
+    animation-delay: 100ms;
+  }
+  .hero-stagger > *:nth-child(3) {
+    animation-delay: 160ms;
+  }
+  .hero-stagger > *:nth-child(4) {
+    animation-delay: 220ms;
+  }
 
-.hero-widget-enter {
-  opacity: 0;
-  animation: heroRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 440ms forwards;
-}
+  .hero-widget-enter {
+    animation: heroRise 0.7s cubic-bezier(0.22, 1, 0.36, 1) 180ms backwards;
+  }
 
-.banner-drift {
-  animation: kenBurnsBanner 22s ease-in-out infinite;
-  will-change: transform;
+  .banner-drift {
+    animation: kenBurnsBanner 24s ease-in-out infinite;
+    will-change: transform;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

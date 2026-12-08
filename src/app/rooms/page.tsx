@@ -34,10 +34,11 @@ export default function RoomsPage() {
     <PublicShell>
       <section className="relative overflow-hidden pt-28 pb-12 sm:pt-36 sm:pb-14 bg-ivory-deep border-b border-antique-gold/25">
         <Image
-          src="/images/property/rooms-banner-b2.png"
+          src="/images/property/rooms-banner-b2.webp"
           alt="Rajasthani peacock archway and Udaipur palace artwork"
           fill
           priority
+          quality={82}
           sizes="100vw"
           className="object-cover object-center banner-drift"
         />

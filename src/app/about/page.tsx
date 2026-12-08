@@ -26,10 +26,11 @@ export default function AboutPage() {
       {/* Hero Banner */}
       <section className="relative overflow-hidden pt-28 pb-16 sm:pt-36 sm:pb-20 bg-ivory-deep border-b border-antique-gold/25">
         <Image
-          src="/images/property/about-banner-fresco.png"
+          src="/images/property/about-banner-fresco.webp"
           alt="Hand-painted Rajasthani floral fresco mandala artwork"
           fill
           priority
+          quality={82}
           sizes="100vw"
           className="object-cover object-center banner-drift"
         />
@@ -56,9 +57,10 @@ export default function AboutPage() {
               className="lg:col-span-6 relative aspect-[4/3] royal-frame luxury-card rounded-sm overflow-hidden image-zoom-hover"
             >
               <Image
-                src="/images/property/about-exterior-sunset.jpg"
+                src="/images/property/about-exterior-sunset.webp"
                 alt="Pingaksh – A Boutique Stay warm illuminated exterior at sunset in Badi, Udaipur"
                 fill
+                quality={82}
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover object-center"
               />
@@ -104,9 +106,10 @@ export default function AboutPage() {
                 className="relative aspect-[3/4] royal-frame luxury-card rounded-sm overflow-hidden image-zoom-hover"
               >
                 <Image
-                  src="/images/property/about-chandelier-gold.jpg"
+                  src="/images/property/about-chandelier-gold.webp"
                   alt="Brass crystal chandelier beneath painted floral ceiling"
                   fill
+                  quality={82}
                   sizes="(max-width: 1024px) 50vw, 25vw"
                   className="object-cover object-center"
                 />
@@ -117,9 +120,10 @@ export default function AboutPage() {
                 className="relative aspect-[3/4] royal-frame luxury-card rounded-sm overflow-hidden image-zoom-hover"
               >
                 <Image
-                  src="/images/property/about-paintings-console-hq.jpg"
+                  src="/images/property/about-paintings-console-hq.webp"
                   alt="Framed Rajasthani paintings and tile-inlay wooden console"
                   fill
+                  quality={82}
                   sizes="(max-width: 1024px) 50vw, 25vw"
                   className="object-cover object-center"
                 />
@@ -136,9 +140,10 @@ export default function AboutPage() {
               className="lg:col-span-6 relative aspect-[4/3] royal-frame luxury-card rounded-sm overflow-hidden image-zoom-hover"
             >
               <Image
-                src="/images/property/about-conservatory-hq.jpg"
+                src="/images/property/about-conservatory-hq.webp"
                 alt="Glass conservatory lounge overlooking the Aravalli hills"
                 fill
+                quality={82}
                 sizes="(max-width: 1024px) 100vw, 50vw"
                 className="object-cover object-[50%_52%]"
               />

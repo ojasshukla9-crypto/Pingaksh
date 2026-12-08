@@ -26,10 +26,11 @@ export default function ContactPage() {
     <PublicShell>
       <section className="relative overflow-hidden pt-28 pb-14 sm:pt-36 sm:pb-16 bg-ivory-deep border-b border-antique-gold/25">
         <Image
-          src="/images/property/contact-banner-b4.png"
+          src="/images/property/contact-banner-b4.webp"
           alt="Heritage doorway with lantern, bougainvillea flowers, and Udaipur lake palace view"
           fill
           priority
+          quality={82}
           sizes="100vw"
           className="object-cover object-center banner-drift"
         />

@@ -50,7 +50,7 @@ export function FloatingActions({
       </div>
 
       {/* Mobile Sticky Bottom WhatsApp Enquiry CTA */}
-      <div className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-soft-cream/95 backdrop-blur-md border-t border-antique-gold/40 px-4 py-2.5 flex items-center justify-between gap-3">
+      <div className="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-soft-cream/95 border-t border-antique-gold/40 px-4 py-2.5 flex items-center justify-between gap-3">
         <div className="min-w-0">
           <p className="font-serif text-sm tracking-[0.18em] text-walnut font-semibold truncate">
             PINGAKSH

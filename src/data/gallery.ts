@@ -15,7 +15,7 @@ export const GALLERY_IMAGES: GalleryItem[] = [
     id: "the-mandala-room",
     title: "The Mandala Room",
     category: "Bedrooms",
-    imageUrl: "/images/property/the-mandala-room.jpg",
+    imageUrl: "/images/property/the-mandala-room.webp",
     altText:
       "The Mandala Room at Pingaksh featuring hand-painted floral mandala ceiling, warm timber headboard, and monochrome checkered flooring",
     caption:
@@ -25,7 +25,7 @@ export const GALLERY_IMAGES: GalleryItem[] = [
     id: "botanical-fresco-room",
     title: "Botanical Fresco Room",
     category: "Bedrooms",
-    imageUrl: "/images/property/botanical-fresco-room.jpg",
+    imageUrl: "/images/property/botanical-fresco-room.webp",
     altText:
       "Botanical Fresco Room featuring full floral botanical ceiling art, hill view window and timber bed at Pingaksh",
     caption:
@@ -55,7 +55,7 @@ export const GALLERY_IMAGES: GalleryItem[] = [
     id: "emerald-dining-room",
     title: "Emerald Dining Room",
     category: "Dining",
-    imageUrl: "/images/property/dining-hall-hq.jpg",
+    imageUrl: "/images/property/dining-hall-hq.webp",
     altText:
       "Pingaksh formal dining room with emerald walls, gold molding, carved wooden chairs and pendant lights",
     caption:
@@ -65,7 +65,7 @@ export const GALLERY_IMAGES: GalleryItem[] = [
     id: "nandi-sculpture-corridor",
     title: "Nandi Sculpture & Chandelier Corridor",
     category: "Interiors",
-    imageUrl: "/images/property/interiors-nandi-corridor.jpg",
+    imageUrl: "/images/property/interiors-nandi-corridor.webp",
     altText:
       "Hand-sculpted Nandi centerpiece on brass-trimmed console looking down the corridor at Pingaksh",
     caption:
@@ -75,7 +75,7 @@ export const GALLERY_IMAGES: GalleryItem[] = [
     id: "aravalli-glass-conservatory",
     title: "Aravalli Glass Conservatory Lounge",
     category: "Dining",
-    imageUrl: "/images/property/conservatory-lounge-hq.jpg",
+    imageUrl: "/images/property/conservatory-lounge-hq.webp",
     altText:
       "Daytime glass conservatory dining lounge overlooking Aravalli hills with sculpted wooden tables",
     caption:
@@ -95,7 +95,7 @@ export const GALLERY_IMAGES: GalleryItem[] = [
     id: "open-air-sandstone-courtyard",
     title: "Open-Air Sandstone Courtyard",
     category: "Common Areas",
-    imageUrl: "/images/property/courtyard-hq.jpg",
+    imageUrl: "/images/property/courtyard-hq.webp",
     altText:
       "Open-air sandstone courtyard with black and white checkered floor and staircase leading to rooftop",
     caption:
@@ -105,7 +105,7 @@ export const GALLERY_IMAGES: GalleryItem[] = [
     id: "golden-hour-rooftop-terrace",
     title: "Golden Hour Rooftop Terrace",
     category: "Rooftop",
-    imageUrl: "/images/property/rooftop-sunset-hq.jpg",
+    imageUrl: "/images/property/rooftop-sunset-hq.webp",
     altText:
       "Pingaksh open rooftop terrace overlooking Aravalli mountains during golden sunset",
     caption:
@@ -115,7 +115,7 @@ export const GALLERY_IMAGES: GalleryItem[] = [
     id: "aravalli-sunset-over-badi",
     title: "Aravalli Sunset Over Badi",
     category: "Views",
-    imageUrl: "/images/property/mountain-sunset-hq.jpg",
+    imageUrl: "/images/property/mountain-sunset-hq.webp",
     altText:
       "Sunset behind the Aravalli mountains seen from Pingaksh in Badi Udaipur",
     caption:
@@ -125,7 +125,7 @@ export const GALLERY_IMAGES: GalleryItem[] = [
     id: "mandala-ceiling-balcony-1",
     title: "Mandala Ceiling Balcony Room",
     category: "Bedrooms",
-    imageUrl: "/uploads/pingaksh-1796748202967-fcec1779.jpg",
+    imageUrl: "/uploads/pingaksh-1796748202967-fcec1779.webp",
     altText: "Mandala Ceiling Balcony Room at Pingaksh – A Boutique Stay",
     caption: "Mandala Ceiling Balcony Room",
   },
@@ -133,7 +133,7 @@ export const GALLERY_IMAGES: GalleryItem[] = [
     id: "mandala-ceiling-balcony-2",
     title: "Mandala Ceiling Balcony Room",
     category: "Bedrooms",
-    imageUrl: "/uploads/pingaksh-1796748209340-a1e2551c.jpg",
+    imageUrl: "/uploads/pingaksh-1796748209340-a1e2551c.webp",
     altText: "Mandala Ceiling Balcony Room at Pingaksh – A Boutique Stay",
     caption: "Mandala Ceiling Balcony Room",
   },
@@ -141,7 +141,7 @@ export const GALLERY_IMAGES: GalleryItem[] = [
     id: "mandala-ceiling-balcony-3",
     title: "Mandala Ceiling Balcony Room",
     category: "Bedrooms",
-    imageUrl: "/uploads/pingaksh-1796748213492-593de068.jpg",
+    imageUrl: "/uploads/pingaksh-1796748213492-593de068.webp",
     altText: "Mandala Ceiling Balcony Room at Pingaksh – A Boutique Stay",
     caption: "Mandala Ceiling Balcony Room",
   },
@@ -149,7 +149,7 @@ export const GALLERY_IMAGES: GalleryItem[] = [
     id: "mandala-ceiling-balcony-4",
     title: "Mandala Ceiling Balcony Room",
     category: "Bedrooms",
-    imageUrl: "/uploads/pingaksh-1796748217820-6abde3a8.jpg",
+    imageUrl: "/uploads/pingaksh-1796748217820-6abde3a8.webp",
     altText: "Mandala Ceiling Balcony Room at Pingaksh – A Boutique Stay",
     caption: "Mandala Ceiling Balcony Room",
   },

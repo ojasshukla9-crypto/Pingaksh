@@ -19,7 +19,7 @@ export default function ExperiencesPage() {
       icon: Sun,
       eyebrow: "Rooftop Terrace",
       title: "Golden Hour Above Badi",
-      image: "/images/property/rooftop-sunset-hq.jpg",
+      image: "/images/property/rooftop-sunset-hq.webp",
       objectClass: "object-center",
       description:
         "Our open rooftop terrace looks directly across the green canopy of Badi toward the Aravalli mountain ridge—ideal for quiet sunrise tea or unhurried evening skies.",
@@ -28,7 +28,7 @@ export default function ExperiencesPage() {
       icon: Mountain,
       eyebrow: "Aravalli Horizons",
       title: "Mountain & Sunset Views",
-      image: "/images/property/mountain-sunset-hq.jpg",
+      image: "/images/property/mountain-sunset-hq.webp",
       objectClass: "object-center",
       description:
         "Surrounded by open countryside and hillside silhouettes, the stay offers respite from urban noise while embracing Udaipur’s natural landscape.",
@@ -37,7 +37,7 @@ export default function ExperiencesPage() {
       icon: Sparkles,
       eyebrow: "Interiors & Dining",
       title: "Artistry & Conservatory Evenings",
-      image: "/images/property/experiences-conservatory-14.jpg",
+      image: "/images/property/experiences-conservatory-14.webp",
       objectClass: "object-[50%_52%]",
       description:
         "Spend relaxed hours beneath hand-painted floral ceilings, beside framed Rajasthani artworks, or gathered around handcrafted wooden tables in the glass conservatory.",
@@ -71,10 +71,11 @@ export default function ExperiencesPage() {
     <PublicShell>
       <section className="relative overflow-hidden pt-28 pb-14 sm:pt-36 sm:pb-16 bg-ivory-deep border-b border-antique-gold/25">
         <Image
-          src="/images/property/experiences-banner-b3.png"
+          src="/images/property/experiences-banner-b3.webp"
           alt="Rajasthani carved stone pavilion overlooking Aravalli hills and lake"
           fill
           priority
+          quality={82}
           sizes="100vw"
           className="object-cover object-center banner-drift"
         />

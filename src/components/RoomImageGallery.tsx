@@ -28,8 +28,9 @@ export function RoomImageGallery({ photos }: { photos: RoomGalleryPhoto[] }) {
           src={activePhoto.src}
           alt={activePhoto.alt}
           fill
-          sizes="(max-width: 1024px) 100vw, 40vw"
-          className={`object-cover animate-[fadeScaleIn_0.45s_cubic-bezier(0.22,1,0.36,1)] ${
+          quality={80}
+          sizes="(max-width: 1024px) 92vw, 40vw"
+          className={`object-cover animate-[fadeScaleIn_0.35s_cubic-bezier(0.22,1,0.36,1)] ${
             activePhoto.objectClass || "object-center"
           }`}
         />
@@ -49,7 +50,9 @@ export function RoomImageGallery({ photos }: { photos: RoomGalleryPhoto[] }) {
                 src={photo.src}
                 alt={photo.alt}
                 fill
-                sizes="150px"
+                loading="lazy"
+                quality={75}
+                sizes="(max-width: 1024px) 30vw, 150px"
                 className={`object-cover transition-transform duration-500 group-hover:scale-105 ${
                   photo.objectClass || "object-center"
                 }`}

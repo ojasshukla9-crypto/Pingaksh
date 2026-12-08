@@ -5,7 +5,6 @@ import { GALLERY_IMAGES } from "@/data/gallery";
 import { PublicShell } from "@/components/PublicShell";
 import { LightboxGallery } from "@/components/LightboxGallery";
 import { SectionHeader } from "@/components/Ornament";
-import { Reveal } from "@/components/MotionPrimitives";
 
 export const metadata: Metadata = {
   title: "Property Gallery",
@@ -18,10 +17,11 @@ export default function GalleryPage() {
     <PublicShell>
       <section className="relative overflow-hidden pt-28 pb-12 sm:pt-36 sm:pb-16 bg-ivory-deep border-b border-antique-gold/25">
         <Image
-          src="/images/property/gallery-banner-jharokha.png"
+          src="/images/property/gallery-banner-jharokha.webp"
           alt="Rajasthani jharokha archway overlooking palace and Aravalli hills artwork"
           fill
           priority
+          quality={82}
           sizes="100vw"
           className="object-cover object-center banner-drift"
         />
@@ -39,11 +39,9 @@ export default function GalleryPage() {
         </div>
       </section>
 
-      <section className="py-14 sm:py-20 bg-ivory overflow-hidden">
+      <section className="py-14 sm:py-20 bg-ivory">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <Reveal variant="fade-up">
-            <LightboxGallery images={GALLERY_IMAGES} showCategoryTabs />
-          </Reveal>
+          <LightboxGallery images={GALLERY_IMAGES} showCategoryTabs />
         </div>
       </section>
     </PublicShell>

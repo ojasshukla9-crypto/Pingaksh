@@ -17,7 +17,7 @@ export function Footer({ config }: { config: SiteConfig }) {
               className="inline-block bg-warm-ivory px-4 py-2.5 rounded-sm border border-antique-gold/45"
             >
               <Image
-                src="/images/logo.png"
+                src="/images/logo.webp"
                 alt={config.propertyName}
                 width={176}
                 height={85}

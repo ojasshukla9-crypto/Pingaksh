@@ -1,0 +1,179 @@
+@import "tailwindcss";
+
+:root {
+  /* Official Pingaksh Brand Board Palette */
+  --walnut: #6f3206;        /* Primary Walnut */
+  --walnut-deep: #542504;   /* Deep Primary Walnut */
+  --espresso: #2d1606;      /* Dark Walnut-Espresso for dark overlays/footers */
+  --antique-gold: #b48749;  /* Antique Gold */
+  --gold-tan: #98723c;      /* Tagline Gold-Tan */
+  --champagne: #c8a66a;     /* Champagne Gold */
+  --warm-ivory: #f0e1cb;    /* Warm Ivory */
+  --soft-cream: #f7ecdd;    /* Soft Cream */
+  --muted-walnut: #6e5440;  /* Secondary body ink */
+}
+
+@theme inline {
+  /* Explicit Brand Board Tokens */
+  --color-walnut: var(--walnut);
+  --color-walnut-deep: var(--walnut-deep);
+  --color-espresso: var(--espresso);
+  --color-antique-gold: var(--antique-gold);
+  --color-gold-tan: var(--gold-tan);
+  --color-champagne: var(--champagne);
+  --color-warm-ivory: var(--warm-ivory);
+  --color-soft-cream: var(--soft-cream);
+
+  /* Unified Theme Aliases locked strictly to Brand Board */
+  --color-ivory: var(--soft-cream);
+  --color-ivory-deep: var(--warm-ivory);
+  --color-sandstone: var(--warm-ivory);
+  --color-sandstone-dark: var(--champagne);
+  --color-maroon: var(--walnut);
+  --color-maroon-deep: var(--walnut-deep);
+  --color-gold: var(--antique-gold);
+  --color-gold-muted: var(--gold-tan);
+  --color-charcoal: var(--espresso);
+  --color-muted-ink: var(--muted-walnut);
+
+  --font-serif: var(--font-cormorant), Georgia, serif;
+  --font-display: var(--font-cormorant), Georgia, serif;
+  --font-sans: var(--font-montserrat), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: auto;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+body {
+  background-color: var(--soft-cream);
+  color: var(--espresso);
+  font-family: var(--font-montserrat), system-ui, -apple-system, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+.jaali-border-top {
+  border-top: 1px solid rgba(180, 135, 73, 0.4);
+}
+
+/* Clean, refined framing without heavy drop shadows per Brand Board guidelines */
+.royal-frame {
+  border: 1px solid rgba(180, 135, 73, 0.38);
+  box-shadow: 0 4px 18px -10px rgba(111, 50, 6, 0.12);
+}
+
+.luxury-card {
+  transition:
+    transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.45s ease;
+}
+
+.luxury-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(180, 135, 73, 0.72);
+  box-shadow: 0 14px 32px -14px rgba(45, 22, 6, 0.2);
+}
+
+.image-zoom-hover img {
+  transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.image-zoom-hover:hover img {
+  transform: scale(1.04);
+}
+
+@keyframes heroRise {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeScaleIn {
+  from {
+    opacity: 0;
+    transform: scale(0.975);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes kenBurnsBanner {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.035);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.hero-stagger > * {
+  opacity: 0;
+  animation: heroRise 0.85s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.hero-stagger > *:nth-child(1) {
+  animation-delay: 80ms;
+}
+.hero-stagger > *:nth-child(2) {
+  animation-delay: 180ms;
+}
+.hero-stagger > *:nth-child(3) {
+  animation-delay: 280ms;
+}
+.hero-stagger > *:nth-child(4) {
+  animation-delay: 380ms;
+}
+
+.hero-widget-enter {
+  opacity: 0;
+  animation: heroRise 0.9s cubic-bezier(0.22, 1, 0.36, 1) 440ms forwards;
+}
+
+.banner-drift {
+  animation: kenBurnsBanner 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+  .hero-stagger > *,
+  .hero-widget-enter,
+  .banner-drift {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+  .luxury-card:hover,
+  .image-zoom-hover:hover img {
+    transform: none !important;
+  }
+}
